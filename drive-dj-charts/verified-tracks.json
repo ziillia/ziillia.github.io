@@ -1,0 +1,130 @@
+[
+  {
+    "title": "エトランス・フィーバー",
+    "artist": "超特急",
+    "spotifyId": "0SwKTfKsu76lZtzm01vIqD",
+    "spotifySource": "https://open.spotify.com/album/5bFmpxKqHCiNEvzKbPvefN"
+  },
+  {
+    "title": "春が灯り",
+    "artist": "米津玄師",
+    "spotifyId": "6YRbYPBqvwosSDIak2jkS7",
+    "spotifySource": "https://open.spotify.com/album/5UfGCgXzoPFzDMMTmPwDMs"
+  },
+  {
+    "title": "Yes! 東京 (feat. 超特急,M!LK,SUPER★DRAGON,Sakurashimeji,ONE N' ONLY,原因は自分にある。,BUDDiiS,ICEx,Lienel)",
+    "artist": "EBiDAN",
+    "spotifyId": "3TTpqfAnZaSbQD0zbmIR9g",
+    "spotifySource": "https://open.spotify.com/album/0skvdIItoA1Yoji6LKPWvh"
+  },
+  {
+    "title": "結び",
+    "artist": "Ayumu Imazu",
+    "spotifyId": "2j0mQg77Ivev2aIksyiiqc",
+    "spotifySource": "https://open.spotify.com/track/2j0mQg77Ivev2aIksyiiqc"
+  },
+  {
+    "title": "超☆HENSHIN",
+    "artist": "中島健人",
+    "spotifyId": "5JLDiK31hsnmGBb8ctoozm",
+    "spotifySource": "https://www.sonymusic.co.jp/artist/KentoNakajima/info/588479"
+  },
+  {
+    "title": "You're Under Arrest",
+    "artist": "ILLIT",
+    "spotifyId": "7IY0j2xsQqaWtVqb17xpJG",
+    "spotifySource": "https://open.spotify.com/embed/artist/36cgvBn0aadzOijnjjwqMN"
+  },
+  {
+    "title": "ザッツ!超常",
+    "artist": "M!LK",
+    "spotifyId": "5u9rjyUgfIJXRk0RHKQ2GK",
+    "spotifySource": "https://open.spotify.com/embed/playlist/37i9dQZF1DX8aHYBd4oXIu"
+  },
+  {
+    "title": "Brand New",
+    "artist": "Mrs.GREEN APPLE",
+    "spotifyId": "3Z8NMM7IRu4YKDHBo6vmX3",
+    "spotifySource": "https://open.spotify.com/album/77nCMjnsMkHUC2j7bwKIed"
+  },
+  {
+    "title": "Dance on Christmas",
+    "artist": "BE:FIRST",
+    "spotifyId": "70kkcyjSpxTaS9pnOE5Jlk",
+    "spotifySource": "https://open.spotify.com/embed/playlist/37i9dQZF1DWW134Fcht13F"
+  },
+  {
+    "title": "Love Options",
+    "artist": "BESTie",
+    "spotifyId": "63gCdrDtZlt1PMIGrzYEqt",
+    "spotifySource": "https://open.spotify.com/track/63gCdrDtZlt1PMIGrzYEqt",
+    "isrc": "KRA381205268",
+    "bpm": 123,
+    "rawBpm": 122.97,
+    "camelot": "6A",
+    "energy": 89.9,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=63gCdrDtZlt1PMIGrzYEqt"
+  },
+  {
+    "title": "ありふれた世界の果てに (feat. Awich, CHICO CARLITO, ONE OK ROCK & Paledusk)",
+    "artist": "YAO",
+    "spotifyId": "7HNGIBi7xkcN1YGyhdjPkA",
+    "spotifySource": "https://open.spotify.com/embed/playlist/37i9dQZF1DX96E7BD4gxBP"
+  },
+  {
+    "title": "ミックスナッツ",
+    "artist": "Official髭男dism",
+    "spotifyId": "60ReNXcPcsVFd7nUuQw5HZ",
+    "spotifySource": "https://open.spotify.com/album/3O9SqecmKFv2ZafPKwahtz"
+  },
+  {
+    "title": "新時代 (ウタ from ONE PIECE FILM RED)",
+    "artist": "Ado",
+    "spotifyId": "6A8NfypDHuwiLWbo4a1yca",
+    "spotifySource": "https://open.spotify.com/album/7Ixqxq13tWhrbnIabk3172",
+    "isrc": "JPPO02201806",
+    "bpm": 175.1,
+    "rawBpm": 175.1,
+    "pitchClass": 7,
+    "mode": 1,
+    "camelot": "9B",
+    "energy": 98.7,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=6A8NfypDHuwiLWbo4a1yca"
+  },
+  {
+    "title": "唱",
+    "artist": "Ado",
+    "spotifyId": "1rDgAHDX95RmylxjgVW9tN",
+    "spotifySource": "https://open.spotify.com/album/0cVYRAqfYmIquJbmgUMTXH",
+    "isrc": "JPPO02302806",
+    "bpm": 132.1,
+    "rawBpm": 132.1,
+    "camelot": "3A",
+    "energy": 97.5,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=1rDgAHDX95RmylxjgVW9tN"
+  },
+  {
+    "title": "Habit",
+    "artist": "SEKAI NO OWARI",
+    "spotifyId": "0kvlMVoAi0j6ASN9zi0M3x",
+    "spotifySource": "https://open.spotify.com/embed/artist/7HwzlRPa9Ad0I8rK0FPzzK",
+    "isrc": "JPPO02201022",
+    "bpm": 118,
+    "rawBpm": 118,
+    "camelot": "3A",
+    "energy": 85.6,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=0kvlMVoAi0j6ASN9zi0M3x"
+  },
+  {
+    "title": "ブルーアンバー",
+    "artist": "back number",
+    "spotifyId": "35MeePbBnryubkVG0v8GbI",
+    "spotifySource": "https://open.spotify.com/album/3PHKqNh7HXpmblwGJpcNC0",
+    "isrc": "JPPO02500904",
+    "bpm": 153.8,
+    "rawBpm": 76.9,
+    "camelot": "7A",
+    "energy": 59.4,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=35MeePbBnryubkVG0v8GbI"
+  }
+]
