@@ -16,6 +16,21 @@ test('rolling and calendar ranges count only the selected publication dates', ()
   assert.equal(calendar.weeks, 2);
 });
 
+test('an inclusive range uses publication years, and the DJ scope refreshes after library changes', () => {
+  const calendar = { years: ['2020','2021','2022','2023','2024','2025','2026'], through: '2026-12-23' };
+  const range = lib.chartPeriod(calendar, 'range', '2021', '2025', '2026-12-24');
+  assert.deepEqual(range, { from:'2021-01-01', through:'2025-12-31', label:'2021〜2025年のヒット曲' });
+  assert.equal(lib.chartPeriod(calendar, 'range', '2025', '2021', '2026-12-24'), null);
+  assert.equal(lib.chartPeriod(calendar, 'range', '2025', '2026', '2026-12-24').through,'2026-12-23');
+  const song = { title: 'Returning hit', artist: 'Artist', recordId: 'BJH2', peak: 5, weeks: 6, latest: '2025-01-08' };
+  const scope = lib.makeChartDjScope(range, [song], new Map(), t => t.uid);
+  const recording = { uid: 'one', title: song.title, artist: song.artist, year: 2009, billboardRecordIds: ['BJH2'], bpm: 130, camelot: '2A' };
+  const other = { uid:'two', title: song.title, artist: 'Other', year: 2023, bpm: 130, camelot: '2A' };
+  assert.deepEqual([...scope.tracksFor([recording, other]).keys()], ['one']);
+  assert.equal(scope.tracksFor([recording]).get('one').peak, 5);
+  assert.equal(scope.tracksFor([{ ...recording, bpm: null }]).size, 0);
+});
+
 test('chart lookup respects the recording credit and sorts by stats for the selected period', () => {
   const original = { title: 'SUPER SHINE', artist: 'EXILE', bpm: 120, camelot: '2A', billboardRecordIds: ['BJH11'] };
   const later = { title: 'SUPER SHINE', artist: 'GENERATIONS from EXILE TRIBE', bpm: 118, camelot: '3B' };
@@ -29,6 +44,11 @@ test('chart lookup respects the recording credit and sorts by stats for the sele
   const conflicting = { ...one, camelot: '3A' };
   const ambiguous = lib.chartTrackIndex([one, conflicting]);
   assert.equal(lib.matchChartSong(original, ambiguous).status, 'review');
+  assert.equal(lib.matchChartSong(original, ambiguous).reason, 'audio_conflict');
+  const copiedOcr = { ...original, billboardRecordIds: [], bpm: 60 };
+  assert.equal(lib.matchChartSong({ ...original, recordId: 'BJH11' },lib.chartTrackIndex([original, copiedOcr])).track, original);
+  const disagree = { ...copiedOcr, camelot: '7B' };
+  assert.equal(lib.matchChartSong({ ...original, recordId: 'BJH11' },lib.chartTrackIndex([original, disagree])).reason, 'audio_conflict');
   const items = [{ peak: 1, weeks: 2, latest: '2025-12-03' }, { peak: 6, weeks: 8, latest: '2025-12-24' }];
   assert.ok(lib.sortChartSongs(...items, 'peak') < 0);
   assert.ok(lib.sortChartSongs(...items, 'weeks') > 0);
@@ -65,6 +85,39 @@ test('verified Spotify IDs prevent a chart import from duplicating label aliases
   assert.equal(djRow.confidence, 'auto');
   assert.equal(lib.djReady(djRow), true);
   assert.equal(lib.chartImportAlreadyListed({ ...djRow, spotifyId: '', isrc: '', artist: 'Other' }, catalog), false);
+});
+
+test('only known IDs can be requested for a chart analysis batch and reviews retain their reasons', () => {
+  const base = { peak: 1, weeks: 1, latest: '2025-12-26' };
+  const linked = { ...base, title:'Catalog', status:'listed', track:{ spotifyId:'37EITaEG3UyWedRZrERoaK', isrc:'JPPO02302087',bpm:120 } };
+  const review = { ...base, title:'Namesake', status:'review', reason:'different_artist', track:null, verified:linked.track };
+  const unknown = { ...base, title:'Unknown', status:'unmatched', track:null };
+  const ready = { ...base, title:'Ready', status:'listed', track:{ bpm:120, camelot:'2A' } };
+  const rows = lib.chartAnalysisRows([linked, review, unknown, ready]);
+  assert.equal(rows.length,3);
+  assert.deepEqual(rows.find(row=>row.row===linked).ref,{spotifyId:'37EITaEG3UyWedRZrERoaK',isrc:'JPPO02302087'});
+  assert.equal(rows.find(row=>row.row===review).ref,undefined);
+  assert.equal(rows.find(row=>row.row===review).reason,'同じ曲名の別アーティスト');
+  assert.equal(rows.find(row=>row.row===unknown).ref,undefined);
+});
+
+test('chart analysis rejects ambiguous identity and inconsistent audio; equivalent ISRC readings may supplement a half-time BPM', () => {
+  const vm = context(['extractSpotifyId','spotifyIdFromTrack','modeIsMajor','musicalKeyToCamelot']);
+  const ref = { spotifyId:'37EITaEG3UyWedRZrERoaK', isrc:'JPPO02302087' };
+  const chosen = { href:'https://open.spotify.com/track/4CEg2ZSlsQaO8zOCai89gA',isrc:ref.isrc,key:4,mode:1,tempo:189.877,energy:.7 };
+  const another = { ...chosen, href:'https://open.spotify.com/track/1yIYHFowKWKqS6ujaCViQd',tempo:189.912 };
+  const pick = items => lib.selectAudioFeature(items,ref,vm.spotifyIdFromTrack);
+  assert.equal(pick([{ ...chosen, isrc:'JPPO02302088' }]).status,'not_found');
+  assert.equal(pick([{ ...chosen, href:ref.spotifyId, isrc:'JPPO02302088' }]).status,'conflict');
+  assert.equal(pick([chosen, { ...another, key:5 }]).status,'conflict');
+  const row = { row:{ track:{ bpm:94.879 } } };
+  const result = lib.asAnalysisResult(row,pick([chosen,another]),vm.musicalKeyToCamelot);
+  assert.equal(result.state,'ready');
+  assert.equal(result.analysis.bpm,94.879);
+  assert.equal(result.analysis.camelot,'12B');
+  assert.equal(lib.asAnalysisResult({ row:{ track:{ bpm:102 } } },pick([chosen]),vm.musicalKeyToCamelot).state,'conflict');
+  assert.equal(lib.asAnalysisResult(row,pick([{ ...chosen,key:-1 }]),vm.musicalKeyToCamelot).state,'incomplete');
+  assert.equal(row.row.track.camelot,undefined);
 });
 
 test('K-POP derives from its existing collection, and custom destination names are not genres', () => {

@@ -165,6 +165,103 @@
   font-size: 10px;
   color: #a5b1a2;
 }
+.hit-meta-actions,
+.hit-analysis-actions,
+.chart-dj-scope > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hit-year-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 150px));
+  gap: 8px;
+  margin-top: 8px;
+}
+.hit-year-range label {
+  display: grid;
+  gap: 4px;
+  color: #b6c1b2;
+  font-size: 11px;
+}
+.hit-year-range select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #43513f;
+  border-radius: 4px;
+  background: #121913;
+  color: var(--text);
+  padding: 0 8px;
+}
+.library-panel #hitFindDj {
+  background: var(--accent);
+  color: #202c12;
+}
+.library-panel #hitFindDj:not(:disabled):hover { background: #e0f7a4 }
+.hit-dj-total { min-height: 1em; margin: 7px 0; color: #c8d2c1; font-size: 11px }
+.hit-review { min-width: 0; color: #e8c39c }
+.hit-review summary { min-height: 34px; line-height: 1.5; align-content: center; cursor: pointer }
+.hit-review[open] { grid-column: 1 / -1 }
+.hit-review[open] + * { justify-self: start }
+.hit-review > div {
+  background: #232c22;
+  border: 1px solid #475840;
+  padding: 8px;
+  border-radius: 4px;
+  color: #d5decf;
+}
+.hit-review ul { padding-left: 16px; margin: 3px 0; overflow-wrap: anywhere }
+.hit-review li small { display: block; font-size: 10px; color: #bcc8b5 }
+.hit-analysis {
+  border: 1px solid #495942;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 12px 0;
+  background: #1c251d;
+}
+.hit-analysis h3 { font-size: 14px; margin: 0 0 5px }
+.hit-analysis p { margin: 5px 0; font-size: 11px; color: #bdcbb7 }
+.hit-analysis-actions { margin: 8px 0 }
+.hit-analysis-list { margin: 6px 0; padding: 0; list-style: none }
+.hit-analysis-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr);
+  gap: 3px 15px;
+  align-items: center;
+  border-top: 1px solid #3c4938;
+  padding: 7px 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.hit-analysis-list li span { display: block; color: #bac8b4 }
+.hit-analysis-list li a { display: inline-block; margin-top: 3px }
+.chart-dj-scope {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  background: #202b1e;
+  border: 1px solid #516346;
+  border-radius: 6px;
+  scroll-margin-top: 112px;
+}
+.chart-dj-scope strong { font-size: 13px; color: #d6eb9d }
+.chart-dj-scope small { display: block; color: #c0cdb9; font-size: 11px }
+.chart-dj-scope button {
+  min-height: 38px;
+  padding: 6px 9px;
+  border: 1px solid #54674d;
+  border-radius: 5px;
+  background: #263322;
+  color: #e2eddb;
+  font-size: 11px;
+}
+.chart-dj-scope button:hover { background: #3a4b35 }
+.chart-row-detail { display: block; color: #cfdbad; font-size: 10px; padding: 2px 0 }
+.inactive-filter { opacity: .7 }
 .hit-status p, #tagNotice, .tag-review-actions p {
   margin: 8px 0;
   font-size: 11px;
@@ -277,6 +374,13 @@
   .workspace-nav button { min-height: 44px; font-size: 10px; padding: 4px 2px }
   .library-panel { padding: 12px }
   .hit-controls { grid-template-columns: 1fr 1fr }
+  .hit-year-range { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .hit-year-range select { font-size: 16px }
+  .hit-meta-actions { width: 100% }
+  .hit-meta-actions button { min-height: 42px }
+  .hit-analysis-list li { grid-template-columns: minmax(0, 1fr) }
+  .hit-review summary { min-height: 32px }
+  .chart-dj-scope button { min-height: 42px }
   .hit-controls select, .hit-controls input, .library-quick-filters select, .tag-actions select { font-size: 16px }
   [data-workspace="catalog"] .control-panel { grid-template-columns: minmax(0, 1fr) }
   [data-workspace="catalog"] .essential-controls { grid-column: 1 / -1 }

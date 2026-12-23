@@ -70,5 +70,61 @@
     "artist": "YAO",
     "spotifyId": "7HNGIBi7xkcN1YGyhdjPkA",
     "spotifySource": "https://open.spotify.com/embed/playlist/37i9dQZF1DX96E7BD4gxBP"
+  },
+  {
+    "title": "ミックスナッツ",
+    "artist": "Official髭男dism",
+    "spotifyId": "60ReNXcPcsVFd7nUuQw5HZ",
+    "spotifySource": "https://open.spotify.com/album/3O9SqecmKFv2ZafPKwahtz"
+  },
+  {
+    "title": "新時代 (ウタ from ONE PIECE FILM RED)",
+    "artist": "Ado",
+    "spotifyId": "6A8NfypDHuwiLWbo4a1yca",
+    "spotifySource": "https://open.spotify.com/album/7Ixqxq13tWhrbnIabk3172",
+    "isrc": "JPPO02201806",
+    "bpm": 175.1,
+    "rawBpm": 175.1,
+    "pitchClass": 7,
+    "mode": 1,
+    "camelot": "9B",
+    "energy": 98.7,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=6A8NfypDHuwiLWbo4a1yca"
+  },
+  {
+    "title": "唱",
+    "artist": "Ado",
+    "spotifyId": "1rDgAHDX95RmylxjgVW9tN",
+    "spotifySource": "https://open.spotify.com/album/0cVYRAqfYmIquJbmgUMTXH",
+    "isrc": "JPPO02302806",
+    "bpm": 132.1,
+    "rawBpm": 132.1,
+    "camelot": "3A",
+    "energy": 97.5,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=1rDgAHDX95RmylxjgVW9tN"
+  },
+  {
+    "title": "Habit",
+    "artist": "SEKAI NO OWARI",
+    "spotifyId": "0kvlMVoAi0j6ASN9zi0M3x",
+    "spotifySource": "https://open.spotify.com/embed/artist/7HwzlRPa9Ad0I8rK0FPzzK",
+    "isrc": "JPPO02201022",
+    "bpm": 118,
+    "rawBpm": 118,
+    "camelot": "3A",
+    "energy": 85.6,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=0kvlMVoAi0j6ASN9zi0M3x"
+  },
+  {
+    "title": "ブルーアンバー",
+    "artist": "back number",
+    "spotifyId": "35MeePbBnryubkVG0v8GbI",
+    "spotifySource": "https://open.spotify.com/album/3PHKqNh7HXpmblwGJpcNC0",
+    "isrc": "JPPO02500904",
+    "bpm": 153.8,
+    "rawBpm": 76.9,
+    "camelot": "7A",
+    "energy": 59.4,
+    "audioSource": "https://api.reccobeats.com/v1/audio-features?ids=35MeePbBnryubkVG0v8GbI"
   }
 ]

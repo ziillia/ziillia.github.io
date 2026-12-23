@@ -21,7 +21,24 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
   let chartMatches = [];
   let chartPage = 0;
   let chartRequest = 0;
+  let selectedPeriod;
+  let loadingChart = false;
+  let analysisRunning = false;
+  let analysisController;
+  let analysisPage = 0;
   const chartFiles = new Map();
+  const analysisResponses = new Map();
+  const analysisBatchSize = 30;
+  const analysisPageSize = 10;
+  const chunkKey = ref => ref.spotifyId || ref.isrc;
+  const analysisKey = ref => JSON.stringify([ref.spotifyId, ref.isrc]);
+
+  const analysisLabels = {
+    ready: 'BPM・キー取得済み',
+    not_found: '取得先に該当データなし',
+    incomplete: '取得先のBPM・キーが不足',
+    conflict: '取得先と識別子・BPM・キーに差異',
+  };
 
   function readTags() {
     try {
@@ -184,7 +201,7 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
 
   async function chartFile(name) {
     if (!chartFiles.has(name)) {
-      const pending = fetch(chartRoot + name + '.json?v=20261223').then(response => {
+      const pending = fetch(chartRoot + name + '.json?v=20261224').then(response => {
         if (!response.ok) throw new Error('チャートを読み込めませんでした。');
         return response.json();
       }).catch(error => {
@@ -198,29 +215,47 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
 
   async function loadChart() {
     const request = ++chartRequest;
+    selectedPeriod = null;
+    loadingChart = true;
     $('hitStatus').textContent = '週次チャートを読み込み中…';
     $('hitResults').hidden = true;
     $('hitPagination').hidden = true;
     $('hitQueue').hidden = true;
     $('hitRetry').hidden = true;
+    $('hitFindDj').disabled = true;
+    $('hitAnalysisOpen').disabled = true;
+    $('hitAnalysis').hidden = true;
+    $('hitAnalysisOpen').setAttribute('aria-expanded', 'false');
+    $('hitRange').textContent = '';
+    $('hitDjTotal').textContent = '';
     try {
       if (!manifest) {
         manifest = await chartFile('index');
+        const yearOptions = manifest.years.slice().reverse().map(year => `<option value="${year}">${year}年</option>`).join('');
         $('hitPeriod').innerHTML = '<option value="recent">直近1年</option><option value="week">最新収録週</option>' +
-          manifest.years.slice().reverse().map(year => `<option value="${year}">${year}年</option>`).join('');
+          '<option value="range">年の範囲を指定</option>' + yearOptions;
+        $('hitStartYear').innerHTML = yearOptions;
+        $('hitEndYear').innerHTML = yearOptions;
+        $('hitStartYear').value = manifest.years.at(-2) ?? manifest.years[0];
+        $('hitEndYear').value = manifest.years.at(-1);
         $('hitCoverage').textContent = `実収録 ${manifest.weekCount}週 · ${manifest.first} 〜 ${manifest.through}`;
       }
       if (request !== chartRequest) return;
-      const period = $('hitPeriod').value;
-      const today = core.chartDate();
-      const from = period === 'week' ? manifest.through : period === 'recent' ? core.oneYearBefore(today) : period + '-01-01';
-      const last = period === 'recent' ? today : period === 'week' ? manifest.through : period + '-12-31';
-      const through = last < manifest.through ? last : manifest.through;
-      const years = manifest.years.filter(year => year >= from.slice(0, 4) && year <= through.slice(0, 4));
+      const choice = $('hitPeriod').value;
+      $('hitYearRange').hidden = choice !== 'range';
+      const period = core.chartPeriod(manifest, choice, $('hitStartYear').value, $('hitEndYear').value, core.chartDate());
+      if (!period) {
+        $('hitStatus').textContent = '終了年は開始年と同じか後の年を選んでください。';
+        return;
+      }
+      const { from, through } = period;
+      const years = from > through ? [] : manifest.years.filter(year => year >= from.slice(0, 4) && year <= through.slice(0, 4));
       const [verified, ...files] = await Promise.all([chartFile('verified-tracks'), ...years.map(chartFile)]);
       if (request !== chartRequest) return;
       verifiedTracks = core.verifiedChartIndex(verified);
       chartSongs = core.collectChartSongs(files, from, through);
+      selectedPeriod = period;
+      loadingChart = false;
       chartPage = 0;
       chartTracks = null;
       $('hitRange').textContent = from > through ? '選択期間の収録データなし' :
@@ -230,17 +265,15 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
       if (request !== chartRequest) return;
       $('hitStatus').textContent = 'チャートを読み込めませんでした。';
       $('hitRetry').hidden = false;
+    } finally {
+      if (request === chartRequest) loadingChart = false;
     }
   }
 
   function refreshChartMatches() {
     if (chartTracks === app.tracks()) return;
     chartTracks = app.tracks();
-    const index = core.chartTrackIndex(chartTracks);
-    chartMatches = chartSongs.map(song => {
-      const verified = verifiedTracks.get(core.chartIdentity(song.title, song.artist));
-      return { ...song, verified, ...core.matchChartSong(song, index, verified) };
-    });
+    chartMatches = core.matchChartSongs(chartSongs, chartTracks, verifiedTracks);
   }
 
   function hitRow(row, index) {
@@ -257,13 +290,15 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
     if (row.status === 'unmatched') action = `<button type="button" data-hit-index="${index}" aria-label="${title}を追加前の確認へ">追加確認</button>`;
     else if (ready) action = `<button type="button" data-hit-mix="${index}" aria-label="${title}を現在曲にして候補を探す">この曲から探す</button>`;
     else action = `<a href="${url}" target="_blank" rel="noreferrer">${spotifyId ? 'Spotify ↗' : 'Spotifyで探す ↗'}</a>`;
-    const reasons = [...new Set(row.candidates.map(track => track.title + ' / ' + track.artist))].slice(0, 4);
-    const warning = row.status === 'review' ? ` title="${app.escape(reasons.join(' / '))}"` : '';
+    const reason = core.chartReviewReasons[row.reason];
+    const warning = reason ? `<details class="hit-review"><summary>照合要確認</summary><div><b>${app.escape(reason)}</b><ul>${row.candidates.slice(0, 4).map(track =>
+      `<li>${app.escape(track.title + ' / ' + track.artist)}<small>${app.escape(track.bpm && track.camelot ? track.bpm + ' BPM · ' + track.camelot : 'DJデータなし')}${track.spotifyId ? ` · <a href="https://open.spotify.com/track/${encodeURIComponent(track.spotifyId)}" target="_blank" rel="noreferrer">Spotify ↗</a>` : ''}</small></li>`).join('')}</ul></div></details>` :
+      `<span class="hit-state ${row.status}">${labels[row.status]}</span>`;
     return `<li class="hit-row">
       <div class="hit-rank" title="期間内の最高順位"><small>最高</small><b>#${row.peak}</b></div>
       <div class="hit-identity"><b title="${title}">${title}</b><span title="${artist}">${artist}</span></div>
       <div class="hit-stats"><b>${row.weeks}週</b><span>${row.latest}</span></div>
-      <div class="hit-action"><span class="hit-state ${row.status}"${warning}>${labels[row.status]}</span>${action}</div>
+      <div class="hit-action">${warning}${action}</div>
     </li>`;
   }
 
@@ -279,7 +314,12 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
     const sort = $('hitSort').value;
     const list = chartMatches.map((entry, index) => ({ entry, index }))
       .filter(({ entry }) => !query || (entry.title + ' ' + entry.artist).normalize('NFKC').toLowerCase().includes(query))
-      .filter(({ entry }) => filter === 'all' || (filter === 'dj' ? core.djReady(entry.track) : entry.status === filter))
+      .filter(({ entry }) => {
+        if (filter === 'all') return true;
+        if (filter === 'dj') return core.djReady(entry.track);
+        if (filter === 'waiting') return entry.status === 'listed' && !core.djReady(entry.track);
+        return entry.status === filter;
+      })
       .sort((a, b) => core.sortChartSongs(a.entry, b.entry, sort));
     const maxPage = Math.max(0, Math.ceil(list.length / pageSize) - 1);
     chartPage = Math.min(chartPage, maxPage);
@@ -294,17 +334,137 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
     $('hitPrev').disabled = chartPage === 0;
     $('hitNext').disabled = chartPage === maxPage;
     $('hitPage').textContent = `${chartPage + 1} / ${maxPage + 1}`;
+    const djCount = chartMatches.filter(row => core.djReady(row.track)).length;
+    $('hitFindDj').disabled = !djCount;
+    $('hitDjTotal').textContent = `${chartMatches.length.toLocaleString()}曲のうちDJ候補に使える曲 ${djCount.toLocaleString()}曲`;
+    $('hitAnalysisOpen').disabled = chartMatches.length === djCount;
     const pending = $('hitPeriod').value === 'week' ? newestUnmatched() : [];
     $('hitQueue').hidden = !pending.length;
     $('hitQueue').textContent = `上位20の未収録候補 ${pending.length}曲を追加確認`;
+    if (!$('hitAnalysis').hidden) renderAnalysis();
   }
 
-  function queueHits(rows) {
+  function queueHits(rows, audio = new Map()) {
     const index = core.chartTrackIndex(app.tracks());
     const eligible = rows.filter(row => core.matchChartSong(row, index, row.verified).status === 'unmatched');
     if (!eligible.length) return renderChart();
-    const payload = eligible.map(row => core.chartImportRecord(row, row.verified));
+    const payload = eligible.map(row => {
+      const id = core.chartIdentity(row.title, row.artist);
+      const verified = audio.has(id) ? { ...row.verified, ...audio.get(id) } : row.verified;
+      return core.chartImportRecord(row, verified);
+    });
     if (!app.queueChartRows(payload)) $('hitStatus').textContent = '曲の追加画面に確認中の行があります。そちらを先に完了してください。';
+  }
+
+  function analysisRows() {
+    return core.chartAnalysisRows(chartMatches).map(entry => {
+      if (!entry.ref) {
+        if (entry.row.status === 'unmatched' && core.djReady(entry.row.verified)) return { ...entry, state: 'ready', analysis: entry.row.verified };
+        return { ...entry, state: 'held' };
+      }
+      const stored = entry.row.verified;
+      if (Number.isInteger(stored?.pitchClass) && (stored.mode === 0 || stored.mode === 1)) {
+        const publishedFeature = { tempo: stored.rawBpm, key: stored.pitchClass, mode: stored.mode, energy: stored.energy / 100 };
+        return core.asAnalysisResult(entry, { status: 'matched', item: publishedFeature }, app.keyToCamelot);
+      }
+      const response = analysisResponses.get(analysisKey(entry.ref));
+      return response === undefined ? { ...entry, state: 'queued' } : core.asAnalysisResult(entry, response, app.keyToCamelot);
+    });
+  }
+
+  function orderedAnalysis(rows = analysisRows()) {
+    return [...rows.filter(entry => entry.state === 'ready'), ...rows.filter(entry => entry.state !== 'ready')];
+  }
+
+  function renderAnalysis() {
+    const rows = analysisRows();
+    const queued = new Set(rows.filter(entry => entry.state === 'queued').map(entry => analysisKey(entry.ref))).size;
+    const ready = rows.filter(entry => entry.state === 'ready');
+    const readyNew = ready.filter(entry => entry.row.status === 'unmatched').length;
+    const needsId = rows.filter(entry => entry.state === 'held' && entry.row.status !== 'review').length;
+    const review = rows.filter(entry => entry.row.status === 'review' || entry.state === 'conflict').length;
+    const missing = rows.filter(entry => entry.state === 'not_found' || entry.state === 'incomplete').length;
+    $('hitAnalysisSummary').textContent = `未収録・未分析・照合待ち ${rows.length.toLocaleString()}曲 · ID照会待ち ${queued.toLocaleString()} · 取得済み ${ready.length} · ID確認 ${needsId.toLocaleString()} · 要確認 ${review.toLocaleString()} · 取得先データ不足 ${missing}`;
+    $('hitAnalyze').textContent = queued ? `上位${Math.min(queued, analysisBatchSize)}曲のIDを一括照会` : '照会待ちのIDなし';
+    $('hitAnalyze').disabled = !queued || analysisRunning;
+    $('hitAnalyzeCancel').hidden = !analysisRunning;
+    $('hitAnalysisQueue').hidden = !readyNew;
+    $('hitAnalysisQueue').textContent = `取得済みの未収録 ${readyNew}曲を追加確認`;
+    $('hitAnalysisExport').disabled = !rows.length;
+    const ordered = orderedAnalysis(rows);
+    const lastPage = Math.max(0, Math.ceil(ordered.length / analysisPageSize) - 1);
+    analysisPage = Math.min(analysisPage, lastPage);
+    const start = analysisPage * analysisPageSize;
+    $('hitAnalysisRows').innerHTML = ordered.slice(start, start + analysisPageSize).map((entry, index) => {
+      const { row, analysis, state } = entry;
+      const label = analysisLabels[state] || entry.reason;
+      const search = 'https://open.spotify.com/search/' + encodeURIComponent(row.title + ' ' + row.artist);
+      const manual = state === 'ready' && row.status === 'listed'
+        ? `<button type="button" data-hit-edit="${start + index}">BPM・キーを確認</button>`
+        : `<a target="_blank" rel="noreferrer" href="${search}">Spotifyで確認 ↗</a>`;
+      return `<li><div><b>${app.escape(row.title)}</b><span>${app.escape(row.artist)} · 最高#${row.peak}</span></div>
+        <div><span>${app.escape(label)}${analysis ? ' · ' + analysis.bpm + ' BPM / ' + app.escape(analysis.camelot) : ''}</span>${manual}</div></li>`;
+    }).join('');
+    $('hitAnalysisPrev').disabled = analysisPage === 0;
+    $('hitAnalysisNext').disabled = analysisPage === lastPage;
+    $('hitAnalysisPage').textContent = `${analysisPage + 1} / ${lastPage + 1}`;
+    $('hitAnalysisNav').hidden = !lastPage;
+  }
+
+  async function analyzeNextHits() {
+    if (analysisRunning || loadingChart || !selectedPeriod) return;
+    refreshChartMatches();
+    const queued = analysisRows().filter(entry => entry.state === 'queued');
+    const byRef = new Map();
+    for (const entry of queued) if (!byRef.has(analysisKey(entry.ref))) byRef.set(analysisKey(entry.ref), entry.ref);
+    const batch = [...byRef.values()].slice(0, analysisBatchSize);
+    if (!batch.length) return;
+    analysisRunning = true;
+    analysisController = new AbortController();
+    $('hitAnalysisProgress').textContent = `${batch.length}件のIDを照会中…`;
+    renderAnalysis();
+    try {
+      const ids = [...new Set(batch.map(chunkKey))];
+      const items = await app.chartFeatures(ids, analysisController.signal);
+      const reviewed = new Set(batch.map(analysisKey));
+      const selection = ref => core.selectAudioFeature(items, ref, app.spotifyIdFor);
+      const needsIsrc = batch.filter(ref => ref.spotifyId && ref.isrc && selection(ref).status === 'not_found');
+      const isrcs = [...new Set(needsIsrc.map(ref => ref.isrc))];
+      if (isrcs.length) items.push(...await app.chartFeatures(isrcs, analysisController.signal));
+      for (const ref of batch) analysisResponses.set(analysisKey(ref), selection(ref));
+      const entries = queued.filter(entry => reviewed.has(analysisKey(entry.ref))).map(entry =>
+        core.asAnalysisResult(entry, analysisResponses.get(analysisKey(entry.ref)), app.keyToCamelot));
+      const ready = entries.filter(entry => entry.state === 'ready').length;
+      $('hitAnalysisProgress').textContent = `${batch.length}件照会し、BPM・キーが ${ready}曲で揃いました。`;
+    } catch {
+      $('hitAnalysisProgress').textContent = analysisController.signal.aborted
+        ? '照会を中止しました。もう一度ボタンを押すと再開します。'
+        : '取得先から応答がありませんでした。時間を置いて再試行できます。';
+    } finally {
+      analysisRunning = false;
+      analysisController = null;
+      if (!$('hitAnalysis').hidden && selectedPeriod) renderAnalysis();
+    }
+  }
+
+  function exportAnalysis() {
+    refreshChartMatches();
+    const rows = analysisRows().map(({ row, ref, reason, state, analysis }) => ({
+      title: row.title, artist: row.artist, peak_rank: row.peak, chart_weeks: row.weeks,
+      last_chart_date: row.latest, library_status: row.status, analysis_status: state,
+      reason: analysisLabels[state] || reason, spotify_id: ref?.spotifyId || row.verified?.spotifyId,
+      isrc: ref?.isrc || row.verified?.isrc, bpm: analysis?.bpm, raw_bpm: analysis?.rawBpm, camelot: analysis?.camelot,
+      energy: analysis?.energy, feature_source: analysis ? (row.verified?.audioSource || 'ReccoBeats /v1/audio-features') : '',
+      candidates: row.status === 'review' ? row.candidates.slice(0, 5).map(track => track.title + ' / ' + track.artist).join(' | ') : '',
+      source: 'Billboard JAPAN Hot 100',
+    }));
+    if (rows.length) app.download(`hit-analysis-${selectedPeriod.from}_${selectedPeriod.through}.csv`, core.csvTable(rows), 'text/csv;charset=utf-8');
+  }
+
+  function useDjScope(track) {
+    if (loadingChart || !selectedPeriod) return;
+    const scope = core.makeChartDjScope(selectedPeriod, chartSongs, verifiedTracks, app.recordId);
+    app.mixFrom(scope, track ?? null);
   }
 
   setTagFilters();
@@ -341,11 +501,38 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
     app.render();
   });
 
-  $('hitPeriod').addEventListener('change', loadChart);
+  for (const id of ['hitPeriod', 'hitStartYear', 'hitEndYear']) $(id).addEventListener('change', loadChart);
   $('hitRetry').addEventListener('click', loadChart);
+  $('hitFindDj').addEventListener('click', () => useDjScope());
+  $('hitAnalysisOpen').addEventListener('click', () => {
+    const show = $('hitAnalysis').hidden;
+    $('hitAnalysis').hidden = !show;
+    $('hitAnalysisOpen').setAttribute('aria-expanded', String(show));
+    if (!show) return;
+    analysisPage = 0;
+    renderAnalysis();
+  });
+  $('hitAnalyze').addEventListener('click', analyzeNextHits);
+  $('hitAnalyzeCancel').addEventListener('click', () => analysisController?.abort());
+  $('hitAnalysisExport').addEventListener('click', exportAnalysis);
+  $('hitAnalysisPrev').addEventListener('click', () => { analysisPage--; renderAnalysis(); });
+  $('hitAnalysisNext').addEventListener('click', () => { analysisPage++; renderAnalysis(); });
+  $('hitAnalysisQueue').addEventListener('click', () => {
+    const ready = analysisRows().filter(entry => entry.state === 'ready' && entry.row.status === 'unmatched');
+    const audio = new Map(ready.map(({ row, analysis }) => [core.chartIdentity(row.title, row.artist), analysis]));
+    queueHits(ready.map(entry => entry.row), audio);
+  });
+  $('hitAnalysisRows').addEventListener('click', event => {
+    const button = event.target.closest('[data-hit-edit]');
+    if (!button) return;
+    refreshChartMatches();
+    const entries = orderedAnalysis();
+    const entry = entries[Number(button.dataset.hitEdit)];
+    if (entry?.state === 'ready' && entry.row.track) app.reviewChartAnalysis(entry.row.track, entry.analysis);
+  });
   for (const id of ['hitSort', 'hitScope', 'hitSearch']) {
     $(id).addEventListener(id === 'hitSearch' ? 'input' : 'change', () => {
-      if (!manifest || !chartTracks) return;
+      if (loadingChart || !selectedPeriod) return;
       chartPage = 0;
       renderChart();
     });
@@ -364,13 +551,13 @@ window.connectDriveDjLibrary = function connectDriveDjLibrary(app) {
     if (!mix) return;
     refreshChartMatches();
     const row = chartMatches[Number(mix.dataset.hitMix)];
-    if (core.djReady(row?.track)) app.mixFrom(row.track);
+    if (core.djReady(row?.track)) useDjScope(row.track);
   });
   $('hitQueue').addEventListener('click', () => queueHits(newestUnmatched()));
   return {
     tagsFor, loadChart, exportTags: () => ({ ...tags }),
     refresh() {
-      if (!$('hitPanel').hidden && manifest && chartTracks && chartTracks !== app.tracks()) renderChart();
+      if (!$('hitPanel').hidden && !loadingChart && selectedPeriod && chartTracks !== app.tracks()) renderChart();
     },
   };
 };
