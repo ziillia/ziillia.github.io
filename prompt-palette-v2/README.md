@@ -1,4 +1,14 @@
-# Prompt Palette v28 work build
+# Prompt Palette v32
+
+v32 makes favorites the first section of Simple mode. Each compact row has a single-line name and exactly Copy / Open / More actions; More opens Rename and Delete. Name sorting uses Japanese locale comparison with numeric ordering (ascending/descending), with saved order also available. Only the display is sorted; stored favorite records and exact text remain intact. The sort preference is an additive schema-1 field with a name-ascending default for older saves. The editor adds confirmed Clear, Copy and Paste controls. Paste replaces the selected range or inserts at the caret, leaves saved favorites unchanged, and offers manual-paste guidance if clipboard access is denied.
+
+v31 adds an independent Simple page at `simple.html`, linked from the detailed app. It generates short JP/EN instructions for any combination of overall muscle growth, superficial veins and bust adjustment. Clothing design/material/state of wear, posture, composition, background and skin color follow the reference. All eight combinations are supported; muscle+bust avoids a contradictory muscle-preservation clause. The app does not predict image-generation acceptance.
+
+Simple mode uses only `promptPaletteSimpleV1` (schema 1). It stores selections, the exact draft, draft language/name, active favorite and timestamped favorites. Editing never mutates a favorite until Update or Save as new. Replacing unsaved text asks for confirmation. JSON export/import transfers exact favorite text and dates, adds records, and skips existing IDs. Invalid input, inaccessible storage and stale-tab conflicts do not overwrite stored data; the editor stays copyable. Existing detailed-mode storage is untouched. Run `node --test tests/*.test.cjs` for compiler, storage, and UI-event coverage.
+
+v30 compacts the final prompt without changing state schema, preset IDs or resolved shot planning. Common photographic and subject conditions are grouped, skin-color preservation appears once, and shared shot instructions are hoisted rather than repeated. Single photographs omit spread/booklet instructions and shot headings. KEEP locks only unselected axes; explicit scene, pose and camera choices remain authoritative. Unselected poses are generator-devised within the variation level. Custom prose is preserved, including line breaks. The six main option axes are tested across all 2,160 JP/EN combinations.
+
+v29 moves the selected large-bust attribute into the common subject conditions without an incremental bust-growth instruction. Explicit physical conditions override reference preservation only for their own attributes. LEAN MUSCLE is a new exclusive overall-mass option, combinable with regional growth. ATHLETE and EXTREME vascularity use self-contained post-exercise anatomical descriptions. With no pose selected, the generator devises one pose per photograph and distinct poses for multiple photographs; KEEP and explicit pose choices remain authoritative. State schema and existing IDs remain unchanged.
 
 Static GitHub Pages app. No build step, external scripts, network API, or image upload.
 
