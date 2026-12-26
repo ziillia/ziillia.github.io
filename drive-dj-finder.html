@@ -98,7 +98,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .compact-subline{overflow:hidden}.compact-artist{flex:0 0 auto;max-width:100%}.compact-tag{flex:0 1 auto;min-width:0}
   .tempo-match-control{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}
 .tempo-match-control select{font-size:13px;padding:4px 8px;min-width:0}
-</style>
+.facet-controls{grid-column:1/-1;display:grid;gap:8px}.facet-chips{display:flex;flex-wrap:wrap;gap:6px}.facet-chips button,.edit-tags{background:#edf0f3;color:#10182c;border:1px solid #ccd3d8;padding:7px 10px;border-radius:16px}.facet-chips button[aria-pressed=true]{background:#10182c;color:white}.tag-fields{display:grid;gap:9px}.tag-fields input{width:100%;padding:8px}</style>
 </head>
 <body>
 <main>
@@ -140,10 +140,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
         </div>
       </div>
       <div class="essential-controls"><div class="mode-switch"><button id="safe" class="active">安全運転 <small>Tier 0–1</small></button><button id="wide">展開重視 <small>同主調・Tier 0–2</small></button></div><label class="collection-control"><span>SEARCH SOURCE</span><select id="collection" aria-label="SEARCH SOURCE"></select></label></div>
-      <details id="advancedFilters" class="advanced-filters"><summary><span id="advancedSummary">詳細フィルター（未指定）</span></summary><div class="advanced-grid"><label><span>GENRE</span><select id="genre" aria-label="GENRE"></select></label><label><span>YEAR</span><select id="year" aria-label="YEAR"></select></label><label class="quality-control"><span>信頼度</span><select id="quality" aria-label="データ信頼度"><option value="all">すべて</option><option value="confirmed">確定</option><option value="high">高信頼</option><option value="review">要確認</option></select></label><label class="energy-control"><span>ENERGY ≥ <b id="energyValue">0</b></span><input id="energy" aria-label="ENERGY" type="range" min="0" max="100" step="5" value="0"></label></div></details>
+      <details id="advancedFilters" class="advanced-filters"><summary><span id="advancedSummary">詳細フィルター（未指定）</span></summary><div class="advanced-grid"><div class="facet-controls"><strong>ジャンル（複数可）</strong><div class="facet-chips" id="genreFacets"></div><strong>雰囲気・用途（複数可）</strong><div class="facet-chips" id="moodFacets"></div><button type="button" id="clearFacets">タグ条件解除</button><button type="button" id="exportTags">タグバックアップ</button><label>タグの復元（未登録分のみ）<input type="file" id="importTags" accept=".json,application/json"></label><label><input type="checkbox" id="tagReviewOnly"> タグ候補のみ</label><small id="facetCoverage"></small></div><label><span>YEAR</span><select id="year" aria-label="YEAR"></select></label><label class="quality-control"><span>信頼度</span><select id="quality" aria-label="データ信頼度"><option value="all">すべて</option><option value="confirmed">確定</option><option value="high">高信頼</option><option value="review">要確認</option></select></label><label class="energy-control"><span>ENERGY ≥ <b id="energyValue">0</b></span><input id="energy" aria-label="ENERGY" type="range" min="0" max="100" step="5" value="0"></label></div></details>
       <details id="managementPanel" class="management-panel"><summary><span>データ管理・統計・iPhone / iPad</span></summary><div class="management-body">
         <div class="data-tools"><button id="openImporter">＋ 曲を一括追加</button><button id="exportAll" class="secondary">全曲バックアップ</button><button id="exportUser" class="secondary">追加曲CSV</button><button id="exportCorrections" class="secondary">修正CSV</button><button id="clearCorrections" class="danger">修正を全消去</button><button id="clearUser" class="danger">追加曲を削除</button><span id="correctionCount" class="correction-counter">修正 0曲</span><span id="userTrackCount">追加曲 0</span></div>
-        <div class="dataset-summary source-summary" aria-label="データソース概要"><div><b id="statSpotify">2,783</b><span>SPOTIFY CURATED</span></div><div><b id="statBillboard">8,403</b><span>HOT100 ANALYZED</span></div><div><b id="statOverlap">685</b><span>BOTH SOURCES</span></div><div><b id="statRetro">0</b><span>RETRO TAGGED</span></div><div><b id="statSelected">1,848</b><span>SELECTED SOURCE</span></div><p id="sourcePolicy">既定は有名度84点以上。全曲探索へ切り替えるとBPM・キー条件を外して検索できます。</p></div>
+        <details class="ios-guide" id="chartDeltaPanel"><summary>新曲・チャート差分を取り込む（手動CSV）</summary><p>利用許可のあるCSVのみ。既存曲は更新しません。曲IDまたはISRCを確認し、追加候補を選択してください。BPM・KEYは未解析のまま保存します。</p><textarea id="chartDeltaText" rows="6" style="width:100%" placeholder="title,artist,spotifyId,isrc,chartDate,chartRank,source"></textarea><div class="data-tools"><button id="stageChart" type="button">差分を確認</button><button id="commitChart" type="button" disabled>確認済みの選択曲を追加</button></div><p id="chartStatus" role="status"></p><div id="chartRows"></div></details><div class="dataset-summary source-summary" aria-label="データソース概要"><div><b id="statSpotify">2,783</b><span>SPOTIFY CURATED</span></div><div><b id="statBillboard">8,403</b><span>HOT100 ANALYZED</span></div><div><b id="statOverlap">685</b><span>BOTH SOURCES</span></div><div><b id="statRetro">0</b><span>RETRO TAGGED</span></div><div><b id="statSelected">1,848</b><span>SELECTED SOURCE</span></div><p id="sourcePolicy">既定は有名度84点以上。全曲探索へ切り替えるとBPM・キー条件を外して検索できます。</p></div>
         <details class="ios-guide"><summary>iPhone / iPadで開く方法</summary><p>Windowsで <code>START_IOS_IPADOS.bat</code> を実行し、表示されたURLを同じWi‑Fi上のSafariで開きます。共有ボタン→「ホーム画面に追加」でアプリ風に起動できます。変更・お気に入りは端末ごとのブラウザ内へ保存されるため、定期的に「全曲バックアップ」を書き出してください。<b>確定・高信頼・要確認</b>は信頼度フィルターで切り替えられます。</p></details>
       </div></details>
     </section>
@@ -191,7 +191,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
         <label class="page-size-control"><span>1ページ</span><select id="pageSize" aria-label="1ページの表示曲数"><option value="20">20曲</option><option value="40" selected>40曲</option><option value="80">80曲</option><option value="120">120曲</option><option value="all">全件</option></select></label>
         <span id="resultSummary" class="result-summary">0件</span>
       </div>
-      <div id="results" class="track-list view-compact"></div>
+      <section id="listenPanel" class="control-panel" hidden aria-label="試聴候補"><button type="button" id="closeListen">閉じる</button><h3 id="listenTitle"></h3><p id="listenArtist"></p><a id="listenLink" target="_blank" rel="noopener noreferrer">Spotifyで聴く ↗</a><small>Spotify公式画面で再生します。再生時間・ログインはSpotifyの設定に依存します。</small></section>
+<div id="results" class="track-list view-compact"></div>
       <nav id="pagination" class="pagination" aria-label="ページ移動"><button id="prevPage" type="button">← 前へ</button><span id="pageIndicator">1 / 1</span><button id="nextPage" type="button">次へ →</button></nav>
     </section>
     <footer><p>DJ BPMは遅い曲を倍取りする場合があります。</p><div class="version-info" aria-label="バージョン情報"><strong>VERSION INFO · v1.10.0</strong><span>BUILD 2026-09-08 · K-POP auto classification</span><ul><li><b>v1.10.0</b> 添付分類リストのartist 110組とK-POP企画名義4組をクレジット単位の完全一致で自動分類。該当曲をK-POP絞り込みへ追加し、関連枠9名は除外。コンパクト一覧は横幅競合時にタグよりartist表示を優先。既存K-POP分類・OCR・保存同期は維持。</li><li><b>v1.9.9</b> コンパクト表示をSpotify風の約56〜60pxフラット一覧へ刷新。曲名・artist・KEY・BPM・ENERGY・元曲とのキー相性を常時表示し、genre・sceneタグを極小表示。お気に入り・Spotify・修正・有名度・出典などは行展開内へ移動。標準・グリッド表示、検索条件、OCR、保存同期は維持。</li><li><b>v1.9.8</b> 現在曲のCAMELOTをSpotify色の24ボタンへ変更。同じ番号のA/Bを横に組み、左列1–6・右列7–12で配置。現在曲検索・上部バー・候補再計算を同じ選択状態へ同期。候補KEY・OCR確認表・保存同期は維持。</li><li><b>v1.9.7</b> 結合片の元動画時刻・座標を記録し、繋ぎ目に触れる行だけ結合前の同一フレームへ戻してOCR。画像一致・BPM・色付きKEYを再検証し、復元できない行は空欄の要確認として保持。端末別切り取り座標・安全な辞書補完・軽量確認一覧・保存同期は維持。</li><li><b>v1.9.6</b> 確認済みは件数のみの初期表示、確認一覧は最大20曲ずつ。チェック操作で全行を再生成せず、重複判定・要点検判定を共有。非表示曲の選択と一括追加を維持。OCR・切り取り・確認基準の変更なし。</li><li><b>v1.9.5</b> iPhone選択肢の開始タグ欠落を修正。未選択・iPhone・iPadの3項目をHTML解析で検証。読み取り座標・保存・同期の変更なし。</li><li><b>v1.9.4</b> 動画選択 → 録画端末 → 読み取りの順に縦配置。画面録画は常時表示のネイティブファイル欄から選択。端末は動画選択前でも選択でき、動画変更時にも選択を維持。処理中だけ操作を固定。</li><li><b>v1.9.3</b> 録画した端末をiPhone / iPadから手動選択。縦横比による自動判定を停止。動画を選び直すたびに端末選択を必須とし、読み取り中は固定。iPhoneは従来座標、iPadはv1.9.2座標を使用。</li><li><b>v1.9.2</b> 実iPad録画で測定したKEY中心との相対位置を使い、曲名とartistを別々の狭い帯で取得。曲名の上端欠けとartistへの曲名混入を修正。iPhone用座標は維持。</li><li><b>v1.9.1</b> Cloudflare Accessのログイン転送をService Workerがキャッシュして無限リダイレクトする問題を修正。画面遷移は常にネットワークを使用し、リダイレクト・異常応答・外部応答を保存しません。</li><li><b>v1.9.0</b> 動画の縦横比からiPad系の幅広縦画面を自動判定。固定ヘッダーと下部プレイヤーを避けつつ、曲リスト領域を広げて1画面の情報量を活用。診断JSONへレイアウト・入力解像度・ROIを記録。</li><li><b>v1.8.7</b> Artist補正幅大・MusicBrainz一意補完を既定で確認済みへ変更。詳細設定で要警戒へ戻せます。PaddleOCRの1行文字を横位置順に復元し、語順入れ替わりを防止。</li><li><b>v1.8.6</b> 画面上部へ選択曲追加ボタンを固定。お気に入りartistを端末・共有状態へ保存し、artist候補・現在曲検索・検索結果で優先表示。</li><li><b>v1.8.5</b> 確認済み・要点検を上部へ分離し、全OCR行で画像をオンデマンド表示。確認済み画像は低画質化。重複OCR削減余地の診断指標を追加。</li><li><b>v1.8.4</b> 確認画像をボタン操作時だけ生成し、閉じると解放。入力編集だけでは確認済みに移動せず、明示ボタンで確定。詳細画像診断を通常OFF化。MusicBrainz完全一致・高信頼行だけ曲名2回目OCRを省略。</li><li><b>v1.8.3</b> OCR入力と同じ曲名・artist矩形を表示し、最適フレームを選択。</li><li><b>v1.8.2</b> iPhoneをカード表示へ変更。要確認を初期OFF化。</li><li><b>v1.8.1</b> 曲名完全一致かつartist一意の場合だけMusicBrainzで補完。</li><li><b>v1.8.0</b> Spotify画面を主情報へ変更し、baseTracks自動確定を停止。</li></ul></div><span id="datasetLabel">DRIVE DJ FINDER · v1.10.0 K-POP AUTO CLASSIFICATION · LOCAL</span></footer>
@@ -215,7 +216,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
     <div class="edit-actions"><button id="saveEdit" class="edit-save" type="button">修正を保存</button><button id="resetEdit" class="edit-reset" type="button">元に戻す</button><button id="cancelEdit" class="edit-cancel" type="button">キャンセル</button></div>
   </section>
 </div>
-<div id="toast" class="toast" role="status"></div>
+<div id="tagOverlay" class="edit-overlay" hidden><section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="tagTitle"><button id="closeTags" class="edit-close" type="button" aria-label="閉じる">×</button><h2 id="tagTitle">タグ編集</h2><p id="tagArtist"></p><div class="tag-fields"><label>ジャンル（／区切り）<input id="editGenres" maxlength="200"></label><label>雰囲気・用途（／区切り）<input id="editMoods" maxlength="200"></label><label>確認根拠（任意）<input id="editTagEvidence" maxlength="200"></label><small id="tagSuggestion"></small><button id="useTagSuggestion" type="button">候補を入力（未保存）</button><small>この端末に保存。空欄は未分類・未設定。BPM・KEYは変更しません。</small></div><div class="edit-actions"><button id="saveTags" type="button">タグ確定</button><button id="resetTags" type="button">元に戻す</button></div></section></div><div id="toast" class="toast" role="status"></div>
 <script src="musicbrainz-ocr-dictionary.js?v=1.10.0"></script>
 <script src="drive-dj-spotify-mix.js?v=20261223"></script>
 <script>
@@ -244,11 +245,14 @@ const commonGenres=['J-POP','ロック','アイドル','K-POP','アニソン','�
 const KPOP_CLASSIFIED_ARTISTS=["2NE1","2PM","4minute","aespa","After School","ALPHA DRIVE ONE","AOA","Apink","ATEEZ","B1A4","BABYMONSTER","B.A.P","BEAST","BIGBANG","BLACKPINK","Block B","BoA","BOYNEXTDOOR","BTOB","BTS","CNBLUE","CROSS GENE","ENHYPEN","EVERGLOW","EXID","EXO","EXO-CBX","FTISLAND","f(x)","Girls’ Generation","GOT7","Hearts2Hearts","i‐dle","iKON","ILLIT","INFINITE","INFINITE F","ITZY","IU","IVE","IZ*ONE","JENNIE","Jimin","Jin","John-Hoon","Jung Kook","JY","JYJ","KARA","Kep1er","KEY","KiiiKiii","LE SSERAFIM","LU:KUS","MAMAMOO","MBLAQ","MISAMO","MOMOLAND","MONSTA X","MYNAME","NAYEON","NCT 127","NCT DREAM","NCT U","NCT WISH","NewJeans","NiziU","NU'EST","ONEUS","OnlyOneOf","Orange Caramel","QBS","Rainbow","Red Velvet","RIIZE","ROSÉ","Secret","SEVENTEEN","SF9","SHAUN","SHINee","SNUPER","SS501","STAYC","Stray Kids","SUPER JUNIOR","SUPER JUNIOR-K.R.Y.","SuperM","T‐ARA","&TEAM","TOMORROW X TOGETHER","TREASURE","Trouble Maker","TWICE","TWS","U-KISS","V","XIA","xikers","YEONJUN","YUTA","ZEROBASEONE","威神V","東方神起","김현중","대국남아","백퍼센트","서인국","이달의 소녀","장근석"];
 const KPOP_SPECIAL_CREDITS=["BOYS PLANET","PRODUCE X 101","Saja Boys","Say Yes!"];
 const KPOP_ARTIST_KEYS=new Set([...KPOP_CLASSIFIED_ARTISTS,...KPOP_SPECIAL_CREDITS].map(kpopArtistKey));
-const state={camelot:'3A',candidateCamelot:'auto',bpmMode:'percent',tempoMatchMode:'normal',currentBpm:150,currentTrackKey:'',currentTrackIsrc:'',currentTrackTitle:'',currentTrackArtist:'',currentTrackEnergy:null,bpmPercentPreset:'10',bpmRangeProfile:'symmetric',customPercent:7.5,minBpm:135,maxBpm:165,manualMinBpm:145,manualMaxBpm:160,genre:'すべて',year:'すべて',mode:'safe',energy:0,quality:'all',collection:'billboard_fame_84plus',favoritesOnly:false,favoriteArtistsOnly:false,viewMode:'compact',pageSize:40,page:1,searchScope:'mix',candidateQuery:'',candidateSearchTarget:'all',candidateArtistExact:'',resultSort:'dj',fameMinScore:'all',chartFilter:'all',retroOnly:false};
+const state={camelot:'3A',candidateCamelot:'auto',bpmMode:'percent',tempoMatchMode:'normal',currentBpm:150,currentTrackKey:'',currentTrackIsrc:'',currentTrackTitle:'',currentTrackArtist:'',currentTrackEnergy:null,bpmPercentPreset:'10',bpmRangeProfile:'symmetric',customPercent:7.5,minBpm:135,maxBpm:165,manualMinBpm:145,manualMaxBpm:160,genres:[],moods:[],tagReviewOnly:false,year:'すべて',mode:'safe',energy:0,quality:'all',collection:'billboard_fame_84plus',favoritesOnly:false,favoriteArtistsOnly:false,viewMode:'compact',pageSize:40,page:1,searchScope:'mix',candidateQuery:'',candidateSearchTarget:'all',candidateArtistExact:'',resultSort:'dj',fameMinScore:'all',chartFilter:'all',retroOnly:false};
 const $=id=>document.getElementById(id);
 let userTracks=loadUserTracks();
 let customCollections=loadCustomCollections();
 let trackOverrides=loadTrackOverrides();
+const TAG_STORAGE_KEY='driveDjTrackFacetsV1';
+let tagOverrides=loadTagOverrides();
+let editingTagKey='';
 let favoriteKeys=loadFavoriteKeys();
 let favoriteArtists=loadFavoriteArtists();
 let ocrInspectionPolicy=loadOcrInspectionPolicy();
@@ -336,7 +340,7 @@ function clearCurrentTrack(clearInput=true,shouldRender=true){
   state.currentTrackKey='';state.currentTrackIsrc='';state.currentTrackTitle='';state.currentTrackArtist='';state.currentTrackEnergy=null;if(clearInput)$('currentTrackSearch').value='';hideCurrentTrackSuggestions();updateCurrentTrackUI();if(shouldRender){state.page=1;render();}
 }
 function updateAdvancedSummary(){
-  const active=[];if(state.genre!=='すべて')active.push(state.genre);if(state.year!=='すべて')active.push(String(state.year));if(state.quality!=='all')active.push({confirmed:'確定',high:'高信頼',review:'要確認'}[state.quality]||state.quality);if(state.energy>0)active.push(`ENERGY ${state.energy}+`);
+  const active=[];if(state.genres.length)active.push(state.genres.join(' / '));if(state.moods.length)active.push(state.moods.join(' / '));if(state.tagReviewOnly)active.push('タグ候補');if(state.year!=='すべて')active.push(String(state.year));if(state.quality!=='all')active.push({confirmed:'確定',high:'高信頼',review:'要確認'}[state.quality]||state.quality);if(state.energy>0)active.push(`ENERGY ${state.energy}+`);
   $('advancedSummary').textContent=active.length?`詳細フィルター：${active.join(' · ')}`:'詳細フィルター（未指定）';
 }
 function updateFocusBar(candidateCount=0){
@@ -650,6 +654,7 @@ const collectionCatalog={
   spotify_artist_sakanaction:{label:'Spotify · サカナクション 全曲',short:'SAKANACTION',group:'spotify',priority:98,className:'spotify-night-drive'},
   spotify_other:{label:'Spotify · その他',short:'SPOTIFY',group:'spotify',priority:80,className:'spotify-drive'},
   spotify_mix_recording:{label:'Spotify · ミックス画面確認',short:'SPOTIFY MIX',group:'spotify',priority:80,className:'spotify-drive'},
+  recent_chart:{label:'最近の曲 · チャート差分',short:'NEW CHART',group:'local',priority:94,className:'user-playlist'},
   local_import:{label:'ローカル追加',short:'LOCAL',group:'local',priority:60,className:''},
   retro_seed:{label:'レトロ候補 · 出典確認待ち',short:'レトロ候補',group:'retro',priority:96,className:'retro'},
   retro_top1000:{label:'レトロ · Top 1000',short:'レトロ',group:'retro',priority:97,className:'retro'},
@@ -688,16 +693,112 @@ function refreshCollectionFilter(){
   $('collection').innerHTML=options.map(option=>`<option value="${esc(option.id)}">${esc(option.label)}</option>`).join('');
   if(options.some(option=>option.id===state.collection))$('collection').value=state.collection;else{state.collection='all';$('collection').value='all';}
 }
+function chartDateValid(value){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const time=Date.parse(value+'T00:00:00Z');return Number.isFinite(time)&&new Date(time).toISOString().slice(0,10)===value;
+}
+function chartIdentity(track){
+  const ids=[],sid=String(track.spotifyId||''),isrc=String(track.isrc||'').toUpperCase();
+  if(/^[A-Za-z0-9]{22}$/.test(sid))ids.push('spotify:'+sid);
+  if(/^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(isrc))ids.push('isrc:'+isrc);
+  const title=normalText(track.title),artist=normalText(track.artist);if(title&&artist)ids.push('name:'+title+'|'+artist);
+  return ids;
+}
+function stageChartDelta(text,existing){
+  const table=parseDelimited(String(text??'').trim(),',');
+  if(table.length<2)throw new Error('ヘッダーと曲データが必要です。');
+  if(table.length>501)throw new Error('1回最大500行です。');
+  const headers=table[0].map(normalizeHeader),required=['title','artist','chartdate','source'];
+  if(required.some(h=>!headers.includes(h))||new Set(headers).size!==headers.length)throw new Error('必須列 title,artist,chartDate,source と重複しないヘッダーを指定してください。');
+  const seen=new Set(existing.flatMap(chartIdentity));
+  return table.slice(1).map(values=>{
+    const data=Object.fromEntries(headers.map((h,i)=>[h,String(values[i]??'').trim()])),row={title:data.title||'',artist:data.artist||'',spotifyId:data.spotifyid||'',isrc:String(data.isrc||'').toUpperCase(),chartDate:data.chartdate||'',chartRank:data.chartrank?Number(data.chartrank):null,source:data.source||''};
+    const ids=chartIdentity(row),validId=ids.some(id=>!id.startsWith('name:')),badId=(row.spotifyId&&!/^[A-Za-z0-9]{22}$/.test(row.spotifyId))||(row.isrc&&!/^[A-Z]{2}[A-Z0-9]{3}\d{7}$/.test(row.isrc));
+    let status='candidate';
+    if(!row.title||!row.artist||!row.source||!chartDateValid(row.chartDate)||badId||!validId||(row.chartRank!==null&&(!Number.isInteger(row.chartRank)||row.chartRank<1)))status='review';
+    else if(ids.some(id=>seen.has(id)))status='duplicate';
+    if(status==='candidate')ids.forEach(id=>seen.add(id));
+    return {...row,status};
+  });
+}
+function chartTrack(row,now){
+  return {title:row.title,artist:row.artist,spotifyId:row.spotifyId,isrc:row.isrc,chartDate:row.chartDate,chartRank:row.chartRank,source:row.source,genre:'未分類',scene:'',year:null,bpm:null,rawBpm:null,camelot:'',energy:null,confidence:'review',analysisStatus:'unresolved',qualityTier:'D',searchable:false,collections:['recent_chart'],sourcePrimary:'recent_chart',sourcePriority:94,userAdded:true,addedAt:now,updatedAt:now};
+}
+let chartStaged=[];
+function showChartStage(){
+  try{chartStaged=stageChartDelta($('chartDeltaText').value,tracks);$('chartRows').innerHTML=chartStaged.map((r,i)=>'<div><label><input type="checkbox" data-chart-index="'+i+'" '+(r.status==='candidate'?'':'disabled')+'> '+esc(r.title)+' — '+esc(r.artist)+' / '+esc(r.chartDate)+' / '+esc(r.source)+' / '+({candidate:'追加候補（ID確認後に選択）',review:'要確認・除外',duplicate:'重複・除外'}[r.status])+'</label></div>').join('');$('chartStatus').textContent='追加候補 '+chartStaged.filter(r=>r.status==='candidate').length+' / '+chartStaged.length+'件';$('commitChart').disabled=!chartStaged.some(r=>r.status==='candidate');}
+  catch(error){chartStaged=[];$('chartRows').textContent='';$('chartStatus').textContent=error.message;$('commitChart').disabled=true;}
+}
+function commitChartStage(){
+  const selected=[...$('chartRows').querySelectorAll('[data-chart-index]:checked')].map(x=>Number(x.dataset.chartIndex)),current=stageChartDelta($('chartDeltaText').value,tracks);
+  if(JSON.stringify(current)!==JSON.stringify(chartStaged)){showChartStage();$('chartStatus').textContent='データが変わりました。差分を確認し直してください。';return;}
+  const now=new Date().toISOString(),items=selected.map(i=>current[i]).filter(r=>r?.status==='candidate').map(r=>chartTrack(r,now)).map(t=>({...t,syncKey:userTrackSyncKey(t)}));
+  if(!items.length){$('chartStatus').textContent='確認済みの候補を選択してください。';return;}
+  const previous=userTracks;userTracks=[...previous,...items];
+  try{saveUserTracks();recordSharedUpsertBatch('userTracks',items.map(t=>t.syncKey));chartStaged=[];$('chartRows').textContent='';$('chartDeltaText').value='';$('commitChart').disabled=true;$('chartStatus').textContent=items.length+'曲を最近の曲に追加しました。';state.collection='recent_chart';$('collection').value='recent_chart';setSearchScope('catalog');}
+  catch(error){userTracks=previous;try{saveUserTracks();}catch(_){}$('chartStatus').textContent='保存に失敗しました。既存データを確認してください。';}
+}
+function facetTokens(value){
+  const items=Array.isArray(value)?value:String(value??'').split(/[／/|、,;]/u);
+  return [...new Set(items.map(v=>String(v).normalize('NFKC').trim()).filter(v=>v&&!['未分類','未設定','すべて'].includes(v)))];
+}
+function trackFacets(track){
+  const manual=tagOverrides[trackOverrideKey(track)];
+  if(manual)return {genres:facetTokens(manual.genres),moods:facetTokens(manual.moods),manual:true};
+  const tags=facetTokens(track.genre),moods=facetTokens(track.scene),moodTags=['バラード','疾走感','ダンサブル','夜ドライブ','落ち着く'];
+  return {genres:tags.filter(t=>!moodTags.includes(t)),moods:[...new Set([...moods,...tags.filter(t=>moodTags.includes(t))])],manual:false};
+}
+function trackTagSuggestion(track){
+  if(trackFacets(track).manual||track.manualLocked||!Array.isArray(track.collections)||!track.collections.includes('billboard_fame_84plus'))return null;
+  if(String(track.isrc).toUpperCase()==='JPPO01413047'&&track.title==='ヒロイン'&&track.artist==='back number')return {genres:[],moods:['バラード'],source:'レーベル記事 https://www.universal-music.co.jp/backnumber/news/2014-12-08/'};
+  if(KPOP_ARTIST_KEYS.has(kpopArtistKey(track.artist))||['BTS (防弾少年団)','少女時代'].includes(String(track.artist)))return {genres:['K-POP'],moods:[],source:'既存K-POP名義辞書（曲単位の要確認候補）'};
+  return null;
+}
+function facetMatches(track,genres,moods){
+  const f=trackFacets(track),match=(values,selected,unknown)=>!selected.length||selected.some(v=>v===unknown?values.length===0:values.includes(v));
+  return match(f.genres,genres,'未分類')&&match(f.moods,moods,'未設定');
+}
+function loadTagOverrides(){
+  try{const obj=JSON.parse(localStorage.getItem(TAG_STORAGE_KEY)||'{}');return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};}catch(error){return{};}
+}
+function mergeTagBackup(existing,backup,tracks){
+  const input=backup?.tagOverrides;if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('タグバックアップを選択してください。');
+  const allowed=new Set(tracks.map(trackOverrideKey)),next={...existing};let added=0;
+  for(const [key,value] of Object.entries(input)){
+    if(!allowed.has(key)||Object.hasOwn(existing,key)||!Array.isArray(value?.genres)||!Array.isArray(value?.moods))continue;
+    if([...value.genres,...value.moods].some(v=>typeof v!=='string'||v.length>200)||value.genres.length+value.moods.length>30)continue;
+    next[key]={genres:facetTokens(value.genres),moods:facetTokens(value.moods),evidence:String(value.evidence||'').slice(0,200),updatedAt:String(value.updatedAt||'')};added++;
+  }
+  return {next,added};
+}
+function facetButtons(values,selected,kind){
+  return values.map(v=>'<button type="button" data-facet-kind="'+kind+'" data-facet-value="'+esc(v)+'" aria-pressed="'+selected.includes(v)+'">'+esc(v)+'</button>').join('');
+}
 function refreshFilters(){
-  const genreValue=state.genre,yearValue=state.year;
-  const foundGenres=[...new Set(tracks.map(t=>t.genre).filter(Boolean).flatMap(g=>String(g).split('／')))];
-  const genres=['すべて',...commonGenres,...foundGenres.filter(g=>!commonGenres.includes(g)).sort((a,b)=>a.localeCompare(b,'ja'))];
+  const source=tracks.filter(t=>collectionMatches(t,state.collection)),facets=tracks.map(trackFacets),yearValue=state.year;
+  const genres=[...new Set([...commonGenres.filter(t=>t!=='バラード').flatMap(facetTokens),'パンク','EDM','エレクトロ',...facets.flatMap(f=>f.genres),'未分類'])];
+  const moods=[...new Set(['バラード','疾走感','ダンサブル','夜ドライブ','落ち着く','ビルド','ピーク','ブリッジ','クールダウン',...facets.flatMap(f=>f.moods),'未設定'])];
+  $('genreFacets').innerHTML=facetButtons(genres,state.genres,'genres');$('moodFacets').innerHTML=facetButtons(moods,state.moods,'moods');
+  $('facetCoverage').textContent='選択ソース：ジャンルあり '+source.filter(t=>trackFacets(t).genres.length).length+' / '+source.length+'曲 ・ タグ候補 '+source.filter(t=>trackTagSuggestion(t)).length+'曲';
   const years=['すべて',...new Set(tracks.map(t=>Number(t.year)).filter(y=>y>1900).sort((a,b)=>a-b))];
-  $('genre').innerHTML=genres.map(g=>`<option value="${esc(g)}">${esc(g)}</option>`).join('');
-  $('year').innerHTML=years.map(y=>`<option>${y}</option>`).join('');
-  if(genres.includes(genreValue))$('genre').value=genreValue;else state.genre='すべて';
+  $('year').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');
   if(years.map(String).includes(String(yearValue)))$('year').value=yearValue;else state.year='すべて';
 }
+function openTagEditor(key){
+  const track=tracks.find(t=>trackOverrideKey(t)===key);if(!track)return;
+  editingTagKey=key;const f=trackFacets(track),c=trackTagSuggestion(track);
+  $('tagTitle').textContent=track.title;$('tagArtist').textContent=track.artist;$('editGenres').value=f.genres.join('／');$('editMoods').value=f.moods.join('／');$('editTagEvidence').value=tagOverrides[key]?.evidence||'';
+  $('tagSuggestion').textContent=c?'未確認候補：'+[...c.genres,...c.moods].join('・')+'｜'+c.source:'候補なし';
+  $('useTagSuggestion').disabled=!c;$('tagOverlay').hidden=false;$('editGenres').focus();
+}
+function closeTagEditor(){$('tagOverlay').hidden=true;editingTagKey='';}
+function saveTagEditor(reset=false){
+  if(!tracks.some(t=>trackOverrideKey(t)===editingTagKey))return;
+  const next={...tagOverrides};if(reset)delete next[editingTagKey];else next[editingTagKey]={genres:facetTokens($('editGenres').value),moods:facetTokens($('editMoods').value),evidence:$('editTagEvidence').value.trim(),updatedAt:new Date().toISOString()};
+  try{localStorage.setItem(TAG_STORAGE_KEY,JSON.stringify(next));}catch(error){showToast('タグ保存に失敗しました');return;}
+  tagOverrides=next;closeTagEditor();refreshFilters();resetPageAndRender();
+}
+
 function updateCounters(){
   const spotifyCount=tracks.filter(track=>collectionMatches(track,'spotify_all')).length;
   const billboardCount=tracks.filter(track=>collectionMatches(track,'billboard_hot100_analyzed')).length;
@@ -840,8 +941,17 @@ function compareResults(a,b,referenceBpm){
   if(state.resultSort==='year_asc')return(finiteNumber(a.retroReleaseYear??a.year)??Infinity)-(finiteNumber(b.retroReleaseYear??b.year)??Infinity)||tie();
   return fallback();
 }
+function spotifyListeningUrl(track){
+  const id=String(track.spotifyId||'');
+  return /^[A-Za-z0-9]{22}$/.test(id)?'https://open.spotify.com/track/'+id:'https://open.spotify.com/search/'+encodeURIComponent(String(track.title||'')+' '+String(track.artist||''));
+}
+function openListenPanel(key){
+  const t=tracks.find(x=>trackOverrideKey(x)===key);if(!t)return;
+  $('listenTitle').textContent=t.title;$('listenArtist').textContent=t.artist;$('listenLink').href=spotifyListeningUrl(t);$('listenPanel').hidden=false;$('listenPanel').scrollIntoView({block:'nearest'});$('listenLink').focus();
+}
+function closeListenPanel(){$('listenPanel').hidden=true;$('listenLink').removeAttribute('href');}
 function compactResultTags(track){
-  const values=[track.genre,track.scene].map(value=>String(value||'').trim()).filter(value=>value&&!['未分類','未設定'].includes(value));
+  const f=trackFacets(track),values=[...f.genres,...f.moods];if(trackTagSuggestion(track))values.push('タグ候補');
   return[...new Set(values)].slice(0,2).map(value=>`<span class="compact-tag">${esc(value)}</span>`).join('');
 }
 function render(){
@@ -858,7 +968,8 @@ function render(){
     .filter(candidateCamelotMatches)
     .map(t=>catalogMode?t:{...t,_candidateTempo:matchCandidateTempo(Number(t.bpm),state.minBpm,state.maxBpm,referenceBpm,state.tempoMatchMode)})
     .filter(t=>catalogMode||t._candidateTempo)
-    .filter(t=>state.genre==='すべて'||String(t.genre).includes(state.genre))
+    .filter(t=>facetMatches(t,state.genres,state.moods))
+    .filter(t=>!state.tagReviewOnly||Boolean(trackTagSuggestion(t)))
     .filter(t=>state.year==='すべて'||t.year===Number(state.year))
     .filter(t=>state.quality==='all'||(t.confidence||'baseline')===state.quality)
     .filter(t=>state.energy===0||(finiteNumber(t.energy)!==null&&finiteNumber(t.energy)>=state.energy))
@@ -874,18 +985,18 @@ function render(){
   $('results').className=`track-list view-${state.viewMode}`;
   $('results').innerHTML=visible.length?visible.map((t,index)=>{
     const q=t.manualCorrected?'manual':(t.confidence||'review'),grade=t.confidenceGrade?` ${t.confidenceGrade}`:'',ql=t.manualCorrected?'手動修正':`${t.confidenceLabel||({confirmed:'確定',high:'高信頼',review:'要確認'}[q]||'要確認')}${grade}`,qualityTitle=t.manualCorrected?'ブラウザ内の手動修正':(t.confidenceReason||'監査根拠なし');
-    const year=t.retroReleaseYear||t.year||'年不明',ratio=!t.manualCorrected&&t.rawBpm&&t.bpm&&Math.abs(t.bpm-t.rawBpm)>.2?`<small>原速 ${t.rawBpm} → DJ ${t.bpm}</small>`:'';
+    const year=t.retroReleaseYear||t.year||'年不明',chartInfo=t.chartDate?'<small>'+esc(t.chartDate)+' · '+esc(t.source)+(t.chartRank?' #'+esc(t.chartRank):'')+'</small>':'',ratio=!t.manualCorrected&&t.rawBpm&&t.bpm&&Math.abs(t.bpm-t.rawBpm)>.2?`<small>原速 ${t.rawBpm} → DJ ${t.bpm}</small>`:'';
     const candidateBpm=t._candidateTempo?.bpm??t.bpm,tempoLabel=t._candidateTempo?.doubled?' 倍テン':'',tempoNote=tempoLabel?'<small>通常 '+formatBpm(t.bpm)+' BPM</small>':'';
     const originalBpmNote=t.manualCorrected&&String(t.originalBpm)!==String(t.bpm)?`<small class="correction-note">元 ${formatBpm(t.originalBpm)}</small>`:'';
     const originalKeyNote=t.manualCorrected&&t.originalCamelot!==t.camelot?`<small class="correction-note">元 ${esc(t.originalCamelot||'—')}</small>`:'';
-    const spotifyUrl=t.spotifyId?`https://open.spotify.com/track/${t.spotifyId}`:`https://open.spotify.com/search/${encodeURIComponent(t.title+' '+t.artist)}`;
+    const spotifyUrl=spotifyListeningUrl(t);
     const rawEnergy=finiteNumber(t.energy),energy=clamp(rawEnergy??0,0,100),overrideKey=trackOverrideKey(t),favorite=isFavorite(t),deltas=catalogMode?'':connectionDeltaMarkup(t,referenceBpm),peak=t.fame?.peak,retro=isRetroTrack(t),compactTags=compactResultTags(t);
     const relationMarkup=catalogMode?`<div class="tier tier-catalog"><span>FAME CATALOG</span><strong>${t.fame?`${t.fame.grade} / ${t.fame.score}点`:'チャート未評価'}</strong><small>${esc(t.fame?.source||'正規データ投入待ち')}</small></div>`:`<div class="tier tier-${t.relation.tier}"><span>TIER ${t.relation.tier}</span><strong>${t.relation.label}</strong><small>${t.relation.detail}</small><div class="connection-deltas">${deltas}</div></div>`;
     if(state.viewMode==='compact'){
       const compactRelation=catalogMode?(t.fame?`${t.fame.grade} / ${t.fame.score}`:'未評価'):t.relation.label,compactEnergy=rawEnergy===null?'—':Math.round(rawEnergy);
-      return `<article class="track compact-result-track${favorite?' is-favorite':''}"><details><summary class="compact-result-summary"><span class="compact-key" style="${camelotStyle(t.camelot)}">${esc(t.camelot||'—')}</span><span class="compact-identity"><span class="compact-title">${esc(t.title)}</span><span class="compact-subline"><span class="compact-artist">${esc(t.artist)}</span>${compactTags}</span></span><span class="compact-metrics"><span class="compact-values"><span>${formatBpm(candidateBpm)} BPM${tempoLabel}</span><span>E${compactEnergy}</span></span><span class="compact-relation">${esc(compactRelation)}</span></span><span class="compact-chevron" aria-hidden="true">⌄</span></summary><div class="compact-result-expanded"><div class="compact-detail-main"><div class="compact-detail-meta"><span>${year}${peak?' · 最高#'+peak:''}</span><span title="${esc(qualityTitle)}">${esc(ql)}</span>${retro?'<span>レトロ</span>':''}${t.userAdded?'<span>追加曲</span>':''}</div>${popularityMarkup(t)}<div class="collection-badges">${collectionBadges(t)}</div><small>${esc(t.tags||'追加データ')}</small></div><div class="compact-detail-data">${relationMarkup}<div class="compact-correction-notes">${tempoNote}${ratio}${originalBpmNote}${originalKeyNote}</div></div><div class="compact-actions">${favoriteArtistButtons(t)}<button class="favorite-toggle${favorite?' active':''}" type="button" data-favorite-key="${esc(overrideKey)}" aria-pressed="${favorite}" aria-label="${favorite?'お気に入りから外す':'お気に入りに登録'}">${favorite?'★ 登録済み':'☆ お気に入り'}</button><a class="spotify" href="${spotifyUrl}" target="_blank" rel="noreferrer">Spotify ↗</a><button class="edit-track" type="button" data-track-key="${esc(overrideKey)}">BPM / KEY 修正</button></div></div></details></article>`;
+      return `<article class="track compact-result-track${favorite?' is-favorite':''}"><details><summary class="compact-result-summary"><span class="compact-key" style="${camelotStyle(t.camelot)}">${esc(t.camelot||'—')}</span><span class="compact-identity"><span class="compact-title">${esc(t.title)}</span><span class="compact-subline"><span class="compact-artist">${esc(t.artist)}</span>${compactTags}</span></span><span class="compact-metrics"><span class="compact-values"><span>${formatBpm(candidateBpm)} BPM${tempoLabel}</span><span>E${compactEnergy}</span></span><span class="compact-relation">${esc(compactRelation)}</span></span><span class="compact-chevron" aria-hidden="true">⌄</span></summary><div class="compact-result-expanded"><div class="compact-detail-main"><div class="compact-detail-meta"><span>${year}${peak?' · 最高#'+peak:''}</span><span title="${esc(qualityTitle)}">${esc(ql)}</span>${retro?'<span>レトロ</span>':''}${t.userAdded?'<span>追加曲</span>':''}</div>${popularityMarkup(t)}<div class="collection-badges">${collectionBadges(t)}</div><small>${esc(t.tags||'追加データ')}</small>${chartInfo}</div><div class="compact-detail-data">${relationMarkup}<div class="compact-correction-notes">${tempoNote}${ratio}${originalBpmNote}${originalKeyNote}</div></div><div class="compact-actions">${favoriteArtistButtons(t)}<button class="favorite-toggle${favorite?' active':''}" type="button" data-favorite-key="${esc(overrideKey)}" aria-pressed="${favorite}" aria-label="${favorite?'お気に入りから外す':'お気に入りに登録'}">${favorite?'★ 登録済み':'☆ お気に入り'}</button><a class="spotify" href="${spotifyUrl}" target="_blank" rel="noreferrer">Spotify ↗</a><button class="edit-tags" type="button" data-listen-key="${esc(overrideKey)}">試聴</button><button class="edit-tags" type="button" data-tag-key="${esc(overrideKey)}">タグ編集</button><button class="edit-track" type="button" data-track-key="${esc(overrideKey)}">BPM / KEY 修正</button></div></div></details></article>`;
     }
-    return `<article class="track${favorite?' is-favorite':''}"><div class="rank">${String(start+index+1).padStart(2,'0')}</div><div class="track-main"><div class="track-top"><span>${year}${peak?' · 最高#'+peak:''}</span><span>${esc(t.genre)}</span><span>${esc(t.scene||'未設定')}</span><span class="quality-${q}" title="${esc(qualityTitle)}">${esc(ql)}</span>${retro?'<span class="retro-flag">レトロ</span>':''}${t.userAdded?'<span class="user-badge">追加曲</span>':''}</div><h3>${esc(t.title)}</h3><p>${esc(t.artist)}</p>${popularityMarkup(t)}<div class="collection-badges">${collectionBadges(t)}</div><small>${esc(t.tags||'追加データ')}</small></div><div class="track-data">${relationMarkup}<div class="numbers"><div><span>DJ BPM</span><b>${formatBpm(candidateBpm)}${tempoLabel}${tempoNote}${ratio}${originalBpmNote}</b></div><div><span>KEY</span><b class="key-chip" style="${camelotStyle(t.camelot)}">${esc(t.camelot||'—')}</b>${originalKeyNote}</div><div class="energy-metric" style="${energyStyle(energy)}"><span>ENERGY</span><b>${rawEnergy===null?'—':Math.round(rawEnergy)}</b><i></i></div></div></div><div class="track-actions">${favoriteArtistButtons(t)}<button class="favorite-toggle${favorite?' active':''}" type="button" data-favorite-key="${esc(overrideKey)}" aria-pressed="${favorite}" aria-label="${favorite?'お気に入りから外す':'お気に入りに登録'}">${favorite?'★':'☆'}<small>${favorite?'登録済み':'お気に入り'}</small></button><a class="spotify" href="${spotifyUrl}" target="_blank" rel="noreferrer">Spotify <span>↗</span></a><button class="edit-track" type="button" data-track-key="${esc(overrideKey)}">BPM / KEY 修正 ✎</button></div></article>`;
+    return `<article class="track${favorite?' is-favorite':''}"><div class="rank">${String(start+index+1).padStart(2,'0')}</div><div class="track-main"><div class="track-top"><span>${year}${peak?' · 最高#'+peak:''}</span><span>${esc(trackFacets(t).genres.join('／')||'未分類')}</span><span>${esc(trackFacets(t).moods.join('／')||'未設定')}</span><span class="quality-${q}" title="${esc(qualityTitle)}">${esc(ql)}</span>${retro?'<span class="retro-flag">レトロ</span>':''}${t.userAdded?'<span class="user-badge">追加曲</span>':''}</div><h3>${esc(t.title)}</h3><p>${esc(t.artist)}</p>${popularityMarkup(t)}<div class="collection-badges">${collectionBadges(t)}</div><small>${esc(t.tags||'追加データ')}</small>${chartInfo}</div><div class="track-data">${relationMarkup}<div class="numbers"><div><span>DJ BPM</span><b>${formatBpm(candidateBpm)}${tempoLabel}${tempoNote}${ratio}${originalBpmNote}</b></div><div><span>KEY</span><b class="key-chip" style="${camelotStyle(t.camelot)}">${esc(t.camelot||'—')}</b>${originalKeyNote}</div><div class="energy-metric" style="${energyStyle(energy)}"><span>ENERGY</span><b>${rawEnergy===null?'—':Math.round(rawEnergy)}</b><i></i></div></div></div><div class="track-actions">${favoriteArtistButtons(t)}<button class="favorite-toggle${favorite?' active':''}" type="button" data-favorite-key="${esc(overrideKey)}" aria-pressed="${favorite}" aria-label="${favorite?'お気に入りから外す':'お気に入りに登録'}">${favorite?'★':'☆'}<small>${favorite?'登録済み':'お気に入り'}</small></button><a class="spotify" href="${spotifyUrl}" target="_blank" rel="noreferrer">Spotify <span>↗</span></a><button class="edit-tags" type="button" data-listen-key="${esc(overrideKey)}">試聴</button><button class="edit-tags" type="button" data-tag-key="${esc(overrideKey)}">タグ編集</button><button class="edit-track" type="button" data-track-key="${esc(overrideKey)}">BPM / KEY 修正 ✎</button></div></article>`;
   }).join(''):`<div class="empty"><strong>${catalogMode?'該当曲なし':'候補なし'}</strong><p>${catalogMode?'曲名・有名度・チャート条件を緩めてください。':'検索ソース・BPM幅・データ種別を広げるか、「展開重視」に切り替えてみて。'}</p></div>`;
 }
 function normalizeHeader(value){return String(value??'').replace(/^\uFEFF/,'').normalize('NFKC').toLowerCase().replace(/[\s_\-()（）]/g,'');}
@@ -2072,7 +2183,7 @@ function ocrCorrectionsToCsv(){
   const fields=['raw_title','raw_artist','corrected_title','corrected_artist','bpm','camelot','ocr_confidence','updated_at'],rows=Object.values(ocrCorrections).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))).map(item=>[item.rawTitle,item.rawArtist,item.title,item.artist,item.bpm,item.camelot,item.ocrConfidence,item.updatedAt]);return'\uFEFF'+[fields.join(','),...rows.map(row=>row.map(csvCell).join(','))].join('\r\n');
 }
 function tracksToCsv(list){
-  const fields=['title','artist','albumName','year','chartRank','genre','bpm','rawBpm','camelot','energy','scene','tags','confidence','confidenceGrade','confidenceLabel','confidenceReason','manualLocked','reviewPriority','bpmAuditState','keyAuditState','qualityAuditVersion','fameRank','spotifyId','isrc','source','analysisStatus','qualityTier','bpmEstimated','energyEstimated','camelotCandidate','camelotCandidateConfidence','searchable','collections','sourcePrimary','sourcePriority','retro','retroRank','retroReleaseYear','retroFameScore','retroPeakRank','retroWeeksCharted','retroAnnualPeak','riajLevel','fameSource','fameConfidence','retroSourceUrl','retroSourceRights'];
+  const fields=['title','artist','albumName','year','chartDate','chartRank','genre','bpm','rawBpm','camelot','energy','scene','tags','confidence','confidenceGrade','confidenceLabel','confidenceReason','manualLocked','reviewPriority','bpmAuditState','keyAuditState','qualityAuditVersion','fameRank','spotifyId','isrc','source','analysisStatus','qualityTier','bpmEstimated','energyEstimated','camelotCandidate','camelotCandidateConfidence','searchable','collections','sourcePrimary','sourcePriority','retro','retroRank','retroReleaseYear','retroFameScore','retroPeakRank','retroWeeksCharted','retroAnnualPeak','riajLevel','fameSource','fameConfidence','retroSourceUrl','retroSourceRights'];
   return'\uFEFF'+[fields.join(','),...list.map(track=>fields.map(field=>csvCell(track[field])).join(','))].join('\r\n');
 }
 
@@ -2104,7 +2215,13 @@ $('reviewMusicBrainzUniqueCompletion').addEventListener('change',updateOcrInspec
 document.querySelectorAll('[data-bpm-profile]').forEach(button=>button.addEventListener('click',()=>selectBpmRangeProfile(button.dataset.bpmProfile)));
 $('minBpm').addEventListener('input',e=>{state.manualMinBpm=Number(e.target.value);if(state.bpmMode==='manual')syncBpmRange();});
 $('maxBpm').addEventListener('input',e=>{state.manualMaxBpm=Number(e.target.value);if(state.bpmMode==='manual')syncBpmRange();});
-$('genre').addEventListener('change',e=>{state.genre=e.target.value;updateAdvancedSummary();resetPageAndRender();});
+for(const id of ['genreFacets','moodFacets'])$(id).addEventListener('click',event=>{const button=event.target.closest('[data-facet-kind]');if(!button)return;const {facetKind:k,facetValue:v}=button.dataset;const list=state[k];state[k]=list.includes(v)?list.filter(x=>x!==v):[...list,v];button.setAttribute('aria-pressed',String(state[k].includes(v)));updateAdvancedSummary();resetPageAndRender();});
+$('exportTags').addEventListener('click',()=>download('drive-dj-tags-'+dateStamp()+'.json',JSON.stringify({tagOverrides},null,2),'application/json'));
+$('importTags').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>5000000)throw new Error('ファイルが大きすぎます');const {next,added}=mergeTagBackup(tagOverrides,JSON.parse(await file.text()),tracks);if(added){localStorage.setItem(TAG_STORAGE_KEY,JSON.stringify(next));tagOverrides=next;refreshFilters();resetPageAndRender();}showToast(added+'件の未登録タグを復元');}catch(error){showToast(error.message||'復元できませんでした');}finally{e.target.value='';}});
+$('clearFacets').addEventListener('click',()=>{state.genres=[];state.moods=[];state.tagReviewOnly=false;$('tagReviewOnly').checked=false;refreshFilters();updateAdvancedSummary();resetPageAndRender();});
+$('tagReviewOnly').addEventListener('change',e=>{state.tagReviewOnly=e.target.checked;updateAdvancedSummary();resetPageAndRender();});
+$('stageChart').addEventListener('click',showChartStage);$('commitChart').addEventListener('click',commitChartStage);$('chartDeltaText').addEventListener('input',()=>{chartStaged=[];$('chartRows').textContent='';$('commitChart').disabled=true;});$('closeListen').addEventListener('click',closeListenPanel);$('closeTags').addEventListener('click',closeTagEditor);$('saveTags').addEventListener('click',()=>saveTagEditor());$('resetTags').addEventListener('click',()=>saveTagEditor(true));
+$('useTagSuggestion').addEventListener('click',()=>{const t=tracks.find(t=>trackOverrideKey(t)===editingTagKey),c=t&&trackTagSuggestion(t);if(!c)return;$('editGenres').value=facetTokens([...facetTokens($('editGenres').value),...c.genres]).join('／');$('editMoods').value=facetTokens([...facetTokens($('editMoods').value),...c.moods]).join('／');$('editTagEvidence').value=c.source;});
 $('year').addEventListener('change',e=>{state.year=e.target.value;updateAdvancedSummary();resetPageAndRender();});
 $('quality').addEventListener('change',e=>{state.quality=e.target.value;updateAdvancedSummary();resetPageAndRender();});
 $('collection').addEventListener('change',e=>{state.collection=e.target.value;refreshFilters();updateCounters();resetPageAndRender();});
@@ -2181,7 +2298,7 @@ $('previewBody').addEventListener('click',async event=>{
   if(button.dataset.action!=='toggle-bpm')return;const raw=row.rawBpm||row.bpm;if(!raw)return;row.rawBpm=raw;row.bpm=Math.abs(row.bpm-raw)<.2?Math.round(raw*2*10)/10:raw;if(row._videoOcr)row._userEdited=true;renderPreview();
 });
 
-$('results').addEventListener('click',event=>{const artistButton=event.target.closest('[data-favorite-artist]');if(artistButton){toggleFavoriteArtist(artistButton.dataset.favoriteArtist);return;}const favoriteButton=event.target.closest('.favorite-toggle');if(favoriteButton){toggleFavorite(favoriteButton.dataset.favoriteKey,favoriteButton);return;}const editButton=event.target.closest('.edit-track');if(editButton)openTrackEditor(editButton.dataset.trackKey);});
+$('results').addEventListener('click',event=>{const artistButton=event.target.closest('[data-favorite-artist]');if(artistButton){toggleFavoriteArtist(artistButton.dataset.favoriteArtist);return;}const favoriteButton=event.target.closest('.favorite-toggle');if(favoriteButton){toggleFavorite(favoriteButton.dataset.favoriteKey,favoriteButton);return;}const listenButton=event.target.closest('[data-listen-key]');if(listenButton){openListenPanel(listenButton.dataset.listenKey);return;}const tagButton=event.target.closest('[data-tag-key]');if(tagButton){openTagEditor(tagButton.dataset.tagKey);return;}const editButton=event.target.closest('.edit-track');if(editButton)openTrackEditor(editButton.dataset.trackKey);});
 $('favoriteArtistsOnly').addEventListener('click',toggleFavoriteArtistsFilter);
 $('favoritesOnly').addEventListener('click',()=>{state.favoritesOnly=!state.favoritesOnly;state.page=1;updateFavoriteControls();render();});
 $('saveEdit').addEventListener('click',saveTrackEdit);
@@ -2189,11 +2306,11 @@ $('resetEdit').addEventListener('click',resetTrackEdit);
 $('closeEdit').addEventListener('click',closeTrackEditor);
 $('cancelEdit').addEventListener('click',closeTrackEditor);
 $('editOverlay').addEventListener('click',event=>{if(event.target===$('editOverlay'))closeTrackEditor();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('editOverlay').hidden)closeTrackEditor();});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(!$('editOverlay').hidden)closeTrackEditor();if(!$('tagOverlay').hidden)closeTagEditor();if(!$('listenPanel').hidden)closeListenPanel();}});
 $('exportCorrections').addEventListener('click',()=>download(`drive-dj-corrections-${dateStamp()}.csv`,overridesToCsv(),'text/csv;charset=utf-8'));
 $('clearCorrections').addEventListener('click',()=>{const keys=Object.keys(trackOverrides),count=keys.length;if(!count||!confirm(`${count}曲のBPM・キー修正をすべて消去して元データへ戻します。共有中の全端末にも反映されます。`))return;trackOverrides={};recordSharedDeletionBatch('trackOverrides',keys);saveTrackOverrides();showToast('すべての修正を元に戻し、共有同期します');});
 $('downloadSample').addEventListener('click',()=>download('drive-dj-import-sample.csv','\uFEFFtrack_name,artist_names,release_year,bpm_value,camelot_value,energy_value,analysis_status_app,quality_tier,spotify_track_id,isrc,collection_id,retro,retro_rank,retro_fame_score,retro_peak_rank,retro_weeks_charted,fame_source,fame_confidence,source_rights\r\nサンプル曲,アーティスト,1998,128,8B,0.80,complete,A,,,retro_top1000,true,1,90,1,30,正規チャート,A,licensed data','text/csv;charset=utf-8'));
-$('exportAll').addEventListener('click',()=>download(`drive-dj-backup-${dateStamp()}.json`,JSON.stringify({app:'Drive DJ Finder',version:APP_VERSION,exportedAt:new Date().toISOString(),tracks,userTracks,customCollections,trackOverrides,favorites:favoriteKeys,favoriteArtists,ocrInspectionPolicy},null,2),'application/json'));
+$('exportAll').addEventListener('click',()=>download(`drive-dj-backup-${dateStamp()}.json`,JSON.stringify({app:'Drive DJ Finder',version:APP_VERSION,exportedAt:new Date().toISOString(),tracks,userTracks,customCollections,trackOverrides,tagOverrides,favorites:favoriteKeys,favoriteArtists,ocrInspectionPolicy},null,2),'application/json'));
 $('exportUser').addEventListener('click',()=>download(`drive-dj-added-${dateStamp()}.csv`,tracksToCsv(userTracks),'text/csv;charset=utf-8'));
 $('clearUser').addEventListener('click',()=>{if(!userTracks.length||!confirm(`追加した${userTracks.length}曲を削除します。先にバックアップすることを推奨します。`))return;const keys=userTracks.map(userTrackSyncKey);userTracks=[];recordSharedDeletionBatch('userTracks',keys);saveUserTracks();showToast('追加曲を削除しました');});
 $('syncShared').addEventListener('click',()=>syncSharedState({announce:true}));
