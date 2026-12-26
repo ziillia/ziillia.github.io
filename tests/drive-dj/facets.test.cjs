@@ -14,7 +14,7 @@ test('legacy mood separated and manual blank explicitly unknown, originals uncha
  const c=make({'spotify:x':{genres:[],moods:[]}});
  assert.equal(c.facetMatches(t,['未分類'],['未設定']),true);assert.deepEqual(t,before);
 });
-test('default catalog suggestions only, exact credit and manual locks suppress suggestions',()=>{
+test('legacy offline fallback suggestions only, exact credit and manual locks suppress suggestions',()=>{
  const c=make(),t=JSON.parse(html.match(/^const baseTracks=(.*);$/m)[1]).filter(x=>x.collections?.includes('billboard_fame_84plus'));
  assert.equal(t.length,412);assert.equal(t.filter(x=>c.trackTagSuggestion(x)).length,39);
  assert.ok(t.every(x=>c.trackFacets(x).genres.length===0));

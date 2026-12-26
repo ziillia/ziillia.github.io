@@ -1,0 +1,38 @@
+{
+  "catalogTracks": 11154,
+  "searchable": 11092,
+  "genreKnown": 644,
+  "genreUnknown": 10510,
+  "sceneAndMoodAbsent": 373,
+  "explicitMoodKnown": 434,
+  "manualLocked": 5,
+  "priorSuggestion": 39,
+  "candidateTracks": 1244,
+  "genreCandidateTracks": 1044,
+  "moodCandidateTracks": 206,
+  "newCandidateOutsideDefault412": 1129,
+  "byKind": {
+    "artist_profile": 475,
+    "artist_editorial": 495,
+    "collection": 191,
+    "track_catalog_match": 31,
+    "artist_catalog_tendency": 53,
+    "track_label": 5
+  },
+  "byGenre": {
+    "ロック": 271,
+    "アイドル": 238,
+    "K-POP": 527,
+    "J-POP": 40,
+    "エレクトロ": 13,
+    "パンク": 18,
+    "ダンスポップ": 3,
+    "EDM": 3
+  },
+  "byMood": {
+    "夜ドライブ": 203,
+    "バラード": 3,
+    "ダンサブル": 2
+  },
+  "confirmedNewTags": 0
+}
