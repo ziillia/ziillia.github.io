@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Drive DJ">
   <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=1.11.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.11.1">
   <link rel="icon" href="pwa-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="pwa-icon-180.png">
-<title>Drive DJ Finder v1.11.0</title>
+<title>Drive DJ Finder v1.11.1</title>
   <style>
 
 :root{--ink:#10182c;--paper:#f3f1eb;--cyan:#19a8b5;--orange:#f47a36;--muted:#687287;--line:#d8d8d2}
@@ -102,7 +102,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 </head>
 <body>
 <main>
-  <header class="hero"><div class="hero-inner"><div><p class="eyebrow"><span class="live-dot"></span> DRIVE DJ LAB <span class="version-badge">v1.11.0 PRIVATE FAME INDEX</span></p><h1>次の1曲を、<br><em>気持ちよく。</em></h1><p class="lead">Spotify画面を主情報として読み取り、MusicBrainzは一意な曲名・artist補完だけに使います。</p></div><div class="hero-meter"><strong id="totalTracks">10,781</strong><span>UNIQUE TRACKS</span><small id="mixReadyLabel">1,569 / 1,848 MIX READY</small></div></div><div class="road-line"></div></header>
+  <header class="hero"><div class="hero-inner"><div><p class="eyebrow"><span class="live-dot"></span> DRIVE DJ LAB <span class="version-badge">v1.11.1 OFFLINE COLLECTION CACHE</span></p><h1>次の1曲を、<br><em>気持ちよく。</em></h1><p class="lead">Spotify画面を主情報として読み取り、MusicBrainzは一意な曲名・artist補完だけに使います。</p></div><div class="hero-meter"><strong id="totalTracks">10,781</strong><span>UNIQUE TRACKS</span><small id="mixReadyLabel">1,569 / 1,848 MIX READY</small></div></div><div class="road-line"></div></header>
   <div class="shell">
     <nav id="djFocusBar" class="dj-focus-bar" aria-label="DJフォーカスバー">
       <div class="focus-now"><span>NOW PLAYING</span><b id="focusTrack">手動入力</b></div>
@@ -196,7 +196,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <div id="results" class="track-list view-compact"></div>
       <nav id="pagination" class="pagination" aria-label="ページ移動"><button id="prevPage" type="button">← 前へ</button><span id="pageIndicator">1 / 1</span><button id="nextPage" type="button">次へ →</button></nav>
     </section>
-    <footer><p>DJ BPMは遅い曲を倍取りする場合があります。</p><div class="version-info" aria-label="バージョン情報"><strong>VERSION INFO · v1.11.0</strong><span>BUILD 2026-12-29 · Private fame index</span><ul><li><b>v1.11.0</b> 全曲・画面録画追加曲に知名度データを適用。Hot100実績とRIAJ認定からの推定を区別し、未評価は0点とせず知名度順では評価済みの後に表示。知名度JSONは端末内のみに保存・再読込可能。従来のDJ適合順・推薦順、タグ絞り込み、BPM・KEY・OCR・共有同期を維持。複数ジャンル/雰囲気タグと推薦検索・タグ候補の確認機能も追加。</li><li><b>v1.10.0</b> 添付分類リストのartist 110組とK-POP企画名義4組をクレジット単位の完全一致で自動分類。該当曲をK-POP絞り込みへ追加し、関連枠9名は除外。コンパクト一覧は横幅競合時にタグよりartist表示を優先。既存K-POP分類・OCR・保存同期は維持。</li><li><b>v1.9.9</b> コンパクト表示をSpotify風の約56〜60pxフラット一覧へ刷新。曲名・artist・KEY・BPM・ENERGY・元曲とのキー相性を常時表示し、genre・sceneタグを極小表示。お気に入り・Spotify・修正・有名度・出典などは行展開内へ移動。標準・グリッド表示、検索条件、OCR、保存同期は維持。</li><li><b>v1.9.8</b> 現在曲のCAMELOTをSpotify色の24ボタンへ変更。同じ番号のA/Bを横に組み、左列1–6・右列7–12で配置。現在曲検索・上部バー・候補再計算を同じ選択状態へ同期。候補KEY・OCR確認表・保存同期は維持。</li><li><b>v1.9.7</b> 結合片の元動画時刻・座標を記録し、繋ぎ目に触れる行だけ結合前の同一フレームへ戻してOCR。画像一致・BPM・色付きKEYを再検証し、復元できない行は空欄の要確認として保持。端末別切り取り座標・安全な辞書補完・軽量確認一覧・保存同期は維持。</li><li><b>v1.9.6</b> 確認済みは件数のみの初期表示、確認一覧は最大20曲ずつ。チェック操作で全行を再生成せず、重複判定・要点検判定を共有。非表示曲の選択と一括追加を維持。OCR・切り取り・確認基準の変更なし。</li><li><b>v1.9.5</b> iPhone選択肢の開始タグ欠落を修正。未選択・iPhone・iPadの3項目をHTML解析で検証。読み取り座標・保存・同期の変更なし。</li><li><b>v1.9.4</b> 動画選択 → 録画端末 → 読み取りの順に縦配置。画面録画は常時表示のネイティブファイル欄から選択。端末は動画選択前でも選択でき、動画変更時にも選択を維持。処理中だけ操作を固定。</li><li><b>v1.9.3</b> 録画した端末をiPhone / iPadから手動選択。縦横比による自動判定を停止。動画を選び直すたびに端末選択を必須とし、読み取り中は固定。iPhoneは従来座標、iPadはv1.9.2座標を使用。</li><li><b>v1.9.2</b> 実iPad録画で測定したKEY中心との相対位置を使い、曲名とartistを別々の狭い帯で取得。曲名の上端欠けとartistへの曲名混入を修正。iPhone用座標は維持。</li><li><b>v1.9.1</b> Cloudflare Accessのログイン転送をService Workerがキャッシュして無限リダイレクトする問題を修正。画面遷移は常にネットワークを使用し、リダイレクト・異常応答・外部応答を保存しません。</li><li><b>v1.9.0</b> 動画の縦横比からiPad系の幅広縦画面を自動判定。固定ヘッダーと下部プレイヤーを避けつつ、曲リスト領域を広げて1画面の情報量を活用。診断JSONへレイアウト・入力解像度・ROIを記録。</li><li><b>v1.8.7</b> Artist補正幅大・MusicBrainz一意補完を既定で確認済みへ変更。詳細設定で要警戒へ戻せます。PaddleOCRの1行文字を横位置順に復元し、語順入れ替わりを防止。</li><li><b>v1.8.6</b> 画面上部へ選択曲追加ボタンを固定。お気に入りartistを端末・共有状態へ保存し、artist候補・現在曲検索・検索結果で優先表示。</li><li><b>v1.8.5</b> 確認済み・要点検を上部へ分離し、全OCR行で画像をオンデマンド表示。確認済み画像は低画質化。重複OCR削減余地の診断指標を追加。</li><li><b>v1.8.4</b> 確認画像をボタン操作時だけ生成し、閉じると解放。入力編集だけでは確認済みに移動せず、明示ボタンで確定。詳細画像診断を通常OFF化。MusicBrainz完全一致・高信頼行だけ曲名2回目OCRを省略。</li><li><b>v1.8.3</b> OCR入力と同じ曲名・artist矩形を表示し、最適フレームを選択。</li><li><b>v1.8.2</b> iPhoneをカード表示へ変更。要確認を初期OFF化。</li><li><b>v1.8.1</b> 曲名完全一致かつartist一意の場合だけMusicBrainzで補完。</li><li><b>v1.8.0</b> Spotify画面を主情報へ変更し、baseTracks自動確定を停止。</li></ul></div><span id="datasetLabel">DRIVE DJ FINDER · v1.11.0 PRIVATE FAME INDEX · LOCAL</span></footer>
+    <footer><p>DJ BPMは遅い曲を倍取りする場合があります。</p><div class="version-info" aria-label="バージョン情報"><strong>VERSION INFO · v1.11.1</strong><span>BUILD 2026-12-29 · Offline collection cache</span><ul><li><b>v1.11.1</b> 全データを起動時の検索対象に変更。共有待ちや接続エラーでも、端末に取得済みの追加曲・グループを検索可能。前回確認した共有状態を端末内に保存し、不完全な共有応答や同期中の更新で端末データを消さないように改善。新しい端末は初回同期が必要。</li><li><b>v1.11.0</b> 全曲・画面録画追加曲に知名度データを適用。Hot100実績とRIAJ認定からの推定を区別し、未評価は0点とせず知名度順では評価済みの後に表示。知名度JSONは端末内のみに保存・再読込可能。従来のDJ適合順・推薦順、タグ絞り込み、BPM・KEY・OCR・共有同期を維持。複数ジャンル/雰囲気タグと推薦検索・タグ候補の確認機能も追加。</li><li><b>v1.10.0</b> 添付分類リストのartist 110組とK-POP企画名義4組をクレジット単位の完全一致で自動分類。該当曲をK-POP絞り込みへ追加し、関連枠9名は除外。コンパクト一覧は横幅競合時にタグよりartist表示を優先。既存K-POP分類・OCR・保存同期は維持。</li><li><b>v1.9.9</b> コンパクト表示をSpotify風の約56〜60pxフラット一覧へ刷新。曲名・artist・KEY・BPM・ENERGY・元曲とのキー相性を常時表示し、genre・sceneタグを極小表示。お気に入り・Spotify・修正・有名度・出典などは行展開内へ移動。標準・グリッド表示、検索条件、OCR、保存同期は維持。</li><li><b>v1.9.8</b> 現在曲のCAMELOTをSpotify色の24ボタンへ変更。同じ番号のA/Bを横に組み、左列1–6・右列7–12で配置。現在曲検索・上部バー・候補再計算を同じ選択状態へ同期。候補KEY・OCR確認表・保存同期は維持。</li><li><b>v1.9.7</b> 結合片の元動画時刻・座標を記録し、繋ぎ目に触れる行だけ結合前の同一フレームへ戻してOCR。画像一致・BPM・色付きKEYを再検証し、復元できない行は空欄の要確認として保持。端末別切り取り座標・安全な辞書補完・軽量確認一覧・保存同期は維持。</li><li><b>v1.9.6</b> 確認済みは件数のみの初期表示、確認一覧は最大20曲ずつ。チェック操作で全行を再生成せず、重複判定・要点検判定を共有。非表示曲の選択と一括追加を維持。OCR・切り取り・確認基準の変更なし。</li><li><b>v1.9.5</b> iPhone選択肢の開始タグ欠落を修正。未選択・iPhone・iPadの3項目をHTML解析で検証。読み取り座標・保存・同期の変更なし。</li><li><b>v1.9.4</b> 動画選択 → 録画端末 → 読み取りの順に縦配置。画面録画は常時表示のネイティブファイル欄から選択。端末は動画選択前でも選択でき、動画変更時にも選択を維持。処理中だけ操作を固定。</li><li><b>v1.9.3</b> 録画した端末をiPhone / iPadから手動選択。縦横比による自動判定を停止。動画を選び直すたびに端末選択を必須とし、読み取り中は固定。iPhoneは従来座標、iPadはv1.9.2座標を使用。</li><li><b>v1.9.2</b> 実iPad録画で測定したKEY中心との相対位置を使い、曲名とartistを別々の狭い帯で取得。曲名の上端欠けとartistへの曲名混入を修正。iPhone用座標は維持。</li><li><b>v1.9.1</b> Cloudflare Accessのログイン転送をService Workerがキャッシュして無限リダイレクトする問題を修正。画面遷移は常にネットワークを使用し、リダイレクト・異常応答・外部応答を保存しません。</li><li><b>v1.9.0</b> 動画の縦横比からiPad系の幅広縦画面を自動判定。固定ヘッダーと下部プレイヤーを避けつつ、曲リスト領域を広げて1画面の情報量を活用。診断JSONへレイアウト・入力解像度・ROIを記録。</li><li><b>v1.8.7</b> Artist補正幅大・MusicBrainz一意補完を既定で確認済みへ変更。詳細設定で要警戒へ戻せます。PaddleOCRの1行文字を横位置順に復元し、語順入れ替わりを防止。</li><li><b>v1.8.6</b> 画面上部へ選択曲追加ボタンを固定。お気に入りartistを端末・共有状態へ保存し、artist候補・現在曲検索・検索結果で優先表示。</li><li><b>v1.8.5</b> 確認済み・要点検を上部へ分離し、全OCR行で画像をオンデマンド表示。確認済み画像は低画質化。重複OCR削減余地の診断指標を追加。</li><li><b>v1.8.4</b> 確認画像をボタン操作時だけ生成し、閉じると解放。入力編集だけでは確認済みに移動せず、明示ボタンで確定。詳細画像診断を通常OFF化。MusicBrainz完全一致・高信頼行だけ曲名2回目OCRを省略。</li><li><b>v1.8.3</b> OCR入力と同じ曲名・artist矩形を表示し、最適フレームを選択。</li><li><b>v1.8.2</b> iPhoneをカード表示へ変更。要確認を初期OFF化。</li><li><b>v1.8.1</b> 曲名完全一致かつartist一意の場合だけMusicBrainzで補完。</li><li><b>v1.8.0</b> Spotify画面を主情報へ変更し、baseTracks自動確定を停止。</li></ul></div><span id="datasetLabel">DRIVE DJ FINDER · v1.11.1 OFFLINE COLLECTION CACHE · LOCAL</span></footer>
   </div>
   <button id="commitImportFloating" class="floating-commit" type="button" disabled hidden>選択曲を追加</button>
 </main>
@@ -218,7 +218,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
   </section>
 </div>
 <div id="tagOverlay" class="edit-overlay" hidden><section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="tagTitle"><button id="closeTags" class="edit-close" type="button" aria-label="閉じる">×</button><h2 id="tagTitle">タグ編集</h2><p id="tagArtist"></p><div class="tag-fields"><label>ジャンル（／区切り）<input id="editGenres" maxlength="200"></label><label>雰囲気・用途（／区切り）<input id="editMoods" maxlength="200"></label><label>確認根拠（任意）<input id="editTagEvidence" maxlength="200"></label><small id="tagSuggestion"></small><button id="useTagSuggestion" type="button">候補を入力（未保存）</button><small>この端末に保存。空欄は未分類・未設定。BPM・KEYは変更しません。</small></div><div class="edit-actions"><button id="saveTags" type="button">タグ確定</button><button id="resetTags" type="button">元に戻す</button></div></section></div><div id="bulkTagOverlay" class="edit-overlay" hidden><section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="bulkTagTitle"><button id="closeBulkTags" class="edit-close" type="button" aria-label="閉じる">×</button><h2 id="bulkTagTitle">全曲のタグ候補レビュー</h2><div class="tag-fields"><p>曲単位根拠を優先。名義・コレクションの候補は曲ごとに未確認です。確定するまで検索・推薦に使われません。</p><small id="bulkTagCount"></small><label>根拠の種類<select id="bulkTagKind"><option value="track">曲・同録音の根拠のみ</option><option value="artist">名義の傾向（要確認）</option><option value="collection">既存コレクション・混合（要確認）</option></select></label><label>グループ<select id="bulkTagGroup"></select></label><small id="bulkTagEvidence"></small><div><button id="selectBulkTags" type="button">グループ全件選択</button> <button id="clearBulkTags" type="button">選択解除</button></div><div id="bulkTagRows" style="max-height:32vh;overflow:auto"></div><button id="previewBulkTags" type="button">選択した候補をプレビュー</button><p id="bulkTagStatus" role="status"></p><div id="bulkTagPreview" style="max-height:22vh;overflow:auto"></div><label><input id="confirmBulkTags" type="checkbox"> 表示したタグを確認し、選択曲に追加する</label><button id="commitBulkTags" type="button" disabled>選択したタグを確定（端末のみ）</button><button id="exportPreBulkTags" type="button">直前のタグバックアップを保存</button></div></section></div><div id="toast" class="toast" role="status"></div>
-<script src="musicbrainz-ocr-dictionary.js?v=1.11.0"></script>
+<script src="musicbrainz-ocr-dictionary.js?v=1.11.1"></script>
 <script src="drive-dj-spotify-mix.js?v=20261223"></script>
 <script src="drive-dj-tag-candidates.js?v=20261226"></script>
 <script>
@@ -233,7 +233,7 @@ const SHARED_TOMBSTONES_STORAGE_KEY='driveDjSharedTombstonesV1';
 const CUSTOM_COLLECTIONS_STORAGE_KEY='driveDjCustomCollectionsV1';
 const OCR_CORRECTIONS_STORAGE_KEY='driveDjOcrCorrectionsV1';
 const SHARED_STATE_URL='./api/shared-state';
-const APP_VERSION='1.11.0-private-fame-index';
+const APP_VERSION='1.11.1-offline-collection-cache';
 const APP_BUILD_DATE='2026-12-29';
 let musicBrainzOcrDictionary=Array.isArray(window.MUSICBRAINZ_OCR_DICTIONARY)?window.MUSICBRAINZ_OCR_DICTIONARY:[];
 let musicBrainzOcrIndex=null;
@@ -247,7 +247,7 @@ const commonGenres=['J-POP','ロック','アイドル','K-POP','アニソン','�
 const KPOP_CLASSIFIED_ARTISTS=["2NE1","2PM","4minute","aespa","After School","ALPHA DRIVE ONE","AOA","Apink","ATEEZ","B1A4","BABYMONSTER","B.A.P","BEAST","BIGBANG","BLACKPINK","Block B","BoA","BOYNEXTDOOR","BTOB","BTS","CNBLUE","CROSS GENE","ENHYPEN","EVERGLOW","EXID","EXO","EXO-CBX","FTISLAND","f(x)","Girls’ Generation","GOT7","Hearts2Hearts","i‐dle","iKON","ILLIT","INFINITE","INFINITE F","ITZY","IU","IVE","IZ*ONE","JENNIE","Jimin","Jin","John-Hoon","Jung Kook","JY","JYJ","KARA","Kep1er","KEY","KiiiKiii","LE SSERAFIM","LU:KUS","MAMAMOO","MBLAQ","MISAMO","MOMOLAND","MONSTA X","MYNAME","NAYEON","NCT 127","NCT DREAM","NCT U","NCT WISH","NewJeans","NiziU","NU'EST","ONEUS","OnlyOneOf","Orange Caramel","QBS","Rainbow","Red Velvet","RIIZE","ROSÉ","Secret","SEVENTEEN","SF9","SHAUN","SHINee","SNUPER","SS501","STAYC","Stray Kids","SUPER JUNIOR","SUPER JUNIOR-K.R.Y.","SuperM","T‐ARA","&TEAM","TOMORROW X TOGETHER","TREASURE","Trouble Maker","TWICE","TWS","U-KISS","V","XIA","xikers","YEONJUN","YUTA","ZEROBASEONE","威神V","東方神起","김현중","대국남아","백퍼센트","서인국","이달의 소녀","장근석"];
 const KPOP_SPECIAL_CREDITS=["BOYS PLANET","PRODUCE X 101","Saja Boys","Say Yes!"];
 const KPOP_ARTIST_KEYS=new Set([...KPOP_CLASSIFIED_ARTISTS,...KPOP_SPECIAL_CREDITS].map(kpopArtistKey));
-const state={camelot:'3A',candidateCamelot:'auto',bpmMode:'percent',tempoMatchMode:'normal',currentBpm:150,currentTrackKey:'',currentTrackIsrc:'',currentTrackTitle:'',currentTrackArtist:'',currentTrackEnergy:null,bpmPercentPreset:'10',bpmRangeProfile:'symmetric',customPercent:7.5,minBpm:135,maxBpm:165,manualMinBpm:145,manualMaxBpm:160,genres:[],moods:[],tagReviewOnly:false,year:'すべて',mode:'safe',energy:0,quality:'all',collection:'billboard_fame_84plus',favoritesOnly:false,favoriteArtistsOnly:false,viewMode:'compact',pageSize:40,page:1,searchScope:'mix',candidateQuery:'',candidateSearchTarget:'all',candidateArtistExact:'',resultSort:'dj',recommendProfile:'balanced',fameMinScore:'all',chartFilter:'all',retroOnly:false};
+const state={camelot:'3A',candidateCamelot:'auto',bpmMode:'percent',tempoMatchMode:'normal',currentBpm:150,currentTrackKey:'',currentTrackIsrc:'',currentTrackTitle:'',currentTrackArtist:'',currentTrackEnergy:null,bpmPercentPreset:'10',bpmRangeProfile:'symmetric',customPercent:7.5,minBpm:135,maxBpm:165,manualMinBpm:145,manualMaxBpm:160,genres:[],moods:[],tagReviewOnly:false,year:'すべて',mode:'safe',energy:0,quality:'all',collection:'all',favoritesOnly:false,favoriteArtistsOnly:false,viewMode:'compact',pageSize:40,page:1,searchScope:'mix',candidateQuery:'',candidateSearchTarget:'all',candidateArtistExact:'',resultSort:'dj',recommendProfile:'balanced',fameMinScore:'all',chartFilter:'all',retroOnly:false};
 const $=id=>document.getElementById(id);
 let fameIndex=null,fameIndexPayload=null;
 let fameIndexBusy=false;
@@ -300,6 +300,7 @@ let artistSuggestionEntriesCache=[];
 let sharedSyncTimer=0;
 let sharedSyncRunning=false;
 let sharedSyncAvailable=false;
+let sharedCachedRemote=new Map(),sharedCacheReady=Promise.resolve();
 
 function finiteNumber(value){
   if(value===null||value===undefined||value==='')return null;
@@ -445,36 +446,76 @@ function setSharedSyncStatus(kind,text,title=''){
 }
 async function sharedRequest(options={}){
   const response=await fetch(SHARED_STATE_URL,{cache:'no-store',credentials:'same-origin',headers:{'Accept':'application/json',...(options.body?{'Content-Type':'application/json'}:{})},...options});
-  const data=await response.json().catch(()=>({}));if(!response.ok){const error=new Error(data.error||`共有API ${response.status}`);error.code=data.code||'';throw error;}return data;
+  const data=await response.json().catch(()=>null);if(!response.ok){const error=new Error(data?.error||`共有API ${response.status}`);error.code=data?.code||'';throw error;}if(response.redirected||!data||typeof data!=='object'||Array.isArray(data))throw Error('共有APIの応答を確認できません');return data;
+}
+function validateSharedSnapshot(data){
+  if(!data||data.version!==1||!Array.isArray(data.items))throw Error('共有データの形式が不正です');
+  const map=new Map(),scopes=['favorites','favoriteArtists','trackOverrides','userTracks','customCollections','ocrCorrections'];
+  for(const item of data.items){
+    if(!item||!scopes.includes(item.scope)||typeof item.key!=='string'||!item.key||typeof item.deleted!=='boolean'||!Number.isFinite(Date.parse(item.updatedAt))||(!item.deleted&&(!item.value||typeof item.value!=='object'||Array.isArray(item.value)))||(!item.deleted&&item.scope==='userTracks'&&(!item.value.title||!item.value.artist)))throw Error('共有データの一部を確認できません');
+    const mapKey=`${item.scope}\n${item.key}`;if(map.has(mapKey))throw Error('共有データに重複があります');map.set(mapKey,{...item,updatedAt:sharedTimestamp(item.updatedAt)});
+  }
+  return map;
+}
+function assertSharedContinuity(map,previous){
+  for(const [key,item] of previous){const newer=map.get(key);if(!newer||newer.updatedAt<item.updatedAt)throw Error('共有データが不完全です。端末内の前回データを維持します');}
+}
+function mergeSharedView(remote,local){
+  const merged=new Map(remote);for(const [key,item]of local){const server=merged.get(key);if(!server||item.updatedAt>server.updatedAt)merged.set(key,item);}return merged;
+}
+function sharedCacheDb(){
+  return new Promise((resolve,reject)=>{if(typeof indexedDB==='undefined'){reject(Error('端末キャッシュを利用できません'));return;}const req=indexedDB.open('driveDjSharedCacheV1',1);req.onupgradeneeded=()=>req.result.createObjectStore('snapshot');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('端末キャッシュを開けません'));req.onblocked=()=>reject(Error('端末キャッシュが使用中です'));});
+}
+async function sharedCacheOperation(action,value){
+  const db=await sharedCacheDb();return new Promise((resolve,reject)=>{const tx=db.transaction('snapshot',action==='get'?'readonly':'readwrite'),store=tx.objectStore('snapshot'),req=store.get('confirmed');let result,cacheError;req.onsuccess=()=>{result=req.result;if(action==='put'){try{const incoming=validateSharedSnapshot(value);if(result)assertSharedContinuity(incoming,validateSharedSnapshot(result));store.put(value,'confirmed');}catch(error){cacheError=error;tx.abort();}}};tx.oncomplete=()=>{db.close();resolve(result);};tx.onabort=tx.onerror=()=>{db.close();reject(cacheError||tx.error||req.error||Error('端末キャッシュ保存に失敗'));};});
+}
+async function restoreSharedCache(){
+  if(!sharedStateEnabled()||typeof indexedDB==='undefined')return false;
+  try{const snapshot=await sharedCacheOperation('get');if(!snapshot)return false;const cached=validateSharedSnapshot(snapshot);sharedCachedRemote=cached;const merged=mergeSharedView(cached,localSharedItems());applySharedServerItems([...merged.values()]);setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,'前回取得済みのデータを検索できます');return true;}catch(error){return false;}
+}
+async function rememberSharedCache(map){
+  try{assertSharedContinuity(map,sharedCachedRemote);}catch(error){return false;}sharedCachedRemote=new Map(map);try{await sharedCacheOperation('put',{version:1,items:[...map.values()]});return true;}catch(error){return false;}
+}
+function sharedCacheStatus(){
+  return userTracks.length?`端末データ ${userTracks.length.toLocaleString()}曲`:'追加曲の端末キャッシュなし';
 }
 function applySharedServerItems(items){
   const nextFavorites={},nextFavoriteArtists={},nextOverrides={},nextUserTracks=[],nextCustomCollections={},nextOcrCorrections={},nextTombstones={favorites:{},favoriteArtists:{},trackOverrides:{},userTracks:{},customCollections:{},ocrCorrections:{}};
   for(const item of items||[]){if(!['favorites','favoriteArtists','trackOverrides','userTracks','customCollections','ocrCorrections'].includes(item.scope)||!item.key)continue;const updatedAt=sharedTimestamp(item.updatedAt);if(item.deleted){nextTombstones[item.scope][item.key]=updatedAt;continue;}if(!item.value||typeof item.value!=='object'||Array.isArray(item.value))continue;if(item.scope==='favorites')nextFavorites[item.key]={...item.value,savedAt:sharedTimestamp(item.value.savedAt,updatedAt)};else if(item.scope==='favoriteArtists')nextFavoriteArtists[item.key]={...item.value,savedAt:sharedTimestamp(item.value.savedAt,updatedAt)};else if(item.scope==='trackOverrides')nextOverrides[item.key]={...item.value,updatedAt:sharedTimestamp(item.value.updatedAt,updatedAt)};else if(item.scope==='userTracks')nextUserTracks.push({...item.value,syncKey:item.key,updatedAt});else if(item.scope==='ocrCorrections')nextOcrCorrections[item.key]={...item.value,updatedAt};else nextCustomCollections[item.key]={...item.value,id:item.key,updatedAt};}
   const changed=JSON.stringify(nextFavorites)!==JSON.stringify(favoriteKeys)||JSON.stringify(nextFavoriteArtists)!==JSON.stringify(favoriteArtists)||JSON.stringify(nextOverrides)!==JSON.stringify(trackOverrides)||JSON.stringify(nextUserTracks)!==JSON.stringify(userTracks)||JSON.stringify(nextCustomCollections)!==JSON.stringify(customCollections)||JSON.stringify(nextOcrCorrections)!==JSON.stringify(ocrCorrections);
-  favoriteKeys=nextFavorites;favoriteArtists=nextFavoriteArtists;trackOverrides=nextOverrides;userTracks=nextUserTracks;customCollections=nextCustomCollections;ocrCorrections=nextOcrCorrections;sharedTombstones=nextTombstones;syncCustomCollectionCatalog();persistSharedLocalCopies();
+  favoriteKeys=nextFavorites;favoriteArtists=nextFavoriteArtists;trackOverrides=nextOverrides;userTracks=nextUserTracks;customCollections=nextCustomCollections;ocrCorrections=nextOcrCorrections;sharedTombstones=nextTombstones;syncCustomCollectionCatalog();
   if(changed){rebuildTracks();refreshImportCollectionOptions();refreshCollectionFilter();refreshFilters();updateCounters();updateFavoriteControls();render();}
+  try{persistSharedLocalCopies();return true;}catch(error){return false;}
 }
 async function syncSharedState({announce=false}={}){
   if(!sharedStateEnabled()){setSharedSyncStatus('','端末内保存','ローカル版ではこの端末のブラウザ内へ保存します');return false;}
-  if(sharedSyncRunning)return false;sharedSyncRunning=true;setSharedSyncStatus('syncing','共有同期中…');
+  if(sharedSyncRunning)return false;sharedSyncRunning=true;setSharedSyncStatus('syncing',`${sharedCacheStatus()}・共有確認中`,'同期中も端末内の曲・グループを検索できます');
+  let resync=false;
   try{
-    let remote=await sharedRequest(),serverMap=new Map((remote.items||[]).map(item=>[`${item.scope}\n${item.key}`,item]));
-    const operations=[];for(const [mapKey,item]of localSharedItems()){const server=serverMap.get(mapKey),serverTime=sharedTimestamp(server?.updatedAt);if(!server||item.updatedAt>serverTime)operations.push(item);}
+    await sharedCacheReady;
+    const initial=validateSharedSnapshot(await sharedRequest());assertSharedContinuity(initial,sharedCachedRemote);
+    const operations=[];for(const [mapKey,item]of localSharedItems()){const server=initial.get(mapKey);if(!server||item.updatedAt>server.updatedAt)operations.push(item);}
     for(let start=0;start<operations.length;start+=400)await sharedRequest({method:'POST',body:JSON.stringify({operations:operations.slice(start,start+400)})});
-    if(operations.length)remote=await sharedRequest();
-    applySharedServerItems(remote.items||[]);sharedSyncAvailable=true;const time=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});setSharedSyncStatus('shared',`共有済み ${time}`,'許可ユーザー全員の追加曲・プレイリスト・お気に入り・BPM/キー修正と同期済み');if(announce)showToast('共有データを最新にしました');return true;
-  }catch(error){sharedSyncAvailable=false;const unconfigured=['DB_NOT_CONFIGURED','AUTH_NOT_CONFIGURED'].includes(error.code);setSharedSyncStatus(unconfigured?'':'pending',unconfigured?'端末内保存':'同期待ち',unconfigured?'CloudflareのD1・Access変数設定後に共有されます':'通信または認証の復旧後に自動で再同期します');if(announce)showToast(unconfigured?'共有設定前のため、この端末内へ保存しています':'同期できませんでした。端末内には保存済みです');return false;}
-  finally{sharedSyncRunning=false;$('syncShared').disabled=false;}
+    const remote=operations.length?validateSharedSnapshot(await sharedRequest()):initial;assertSharedContinuity(remote,initial);
+    for(const item of operations){const server=remote.get(`${item.scope}\n${item.key}`);if(!server||server.updatedAt<item.updatedAt)throw Error('共有への保存を確認できません。端末データを維持します');}
+    // Preserve edits made while a request was in progress; never discard pending local changes.
+    const merged=mergeSharedView(remote,localSharedItems());resync=[...merged].some(([key,item])=>!remote.has(key)||item.updatedAt>remote.get(key).updatedAt);
+    const localSaved=applySharedServerItems([...merged.values()]);const cacheSaved=await rememberSharedCache(remote);
+    resync=resync||[...localSharedItems()].some(([key,item])=>!remote.has(key)||item.updatedAt>remote.get(key).updatedAt);
+    sharedSyncAvailable=true;const time=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+    setSharedSyncStatus(resync?'pending':'shared',resync?`${sharedCacheStatus()}・同期待ち`:localSaved||cacheSaved?`共有済み ${time}`:'共有済み・端末保存未確認',resync?'端末の変更を保持し、再同期します':'共有曲とグループの取得済みデータは端末で検索できます');if(announce)showToast(resync?'端末内データを保持しました。変更は再同期します':'共有データを最新にしました');return true;
+  }catch(error){sharedSyncAvailable=false;const unconfigured=['DB_NOT_CONFIGURED','AUTH_NOT_CONFIGURED'].includes(error.code);setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,unconfigured?'共有設定後に新しい端末へ同期できます':'通信または認証の復旧まで既に取得した曲を検索できます。未取得曲は同期が必要です');if(announce)showToast('同期できませんでした。既に取得した曲はこの端末で参照できます');return false;}
+  finally{sharedSyncRunning=false;$('syncShared').disabled=false;if(resync){clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}}
 }
 function recordSharedMutation(scope,key,deleted){
-  const updatedAt=new Date().toISOString();sharedTombstones[scope]??={};if(deleted)sharedTombstones[scope][key]=updatedAt;else delete sharedTombstones[scope][key];persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending','同期待ち','端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
+  const updatedAt=new Date().toISOString();sharedTombstones[scope]??={};if(deleted)sharedTombstones[scope][key]=updatedAt;else delete sharedTombstones[scope][key];persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,'端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
   return updatedAt;
 }
 function recordSharedDeletionBatch(scope,keys){
-  const updatedAt=new Date().toISOString();sharedTombstones[scope]??={};for(const key of keys)sharedTombstones[scope][key]=updatedAt;persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending','同期待ち','端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
+  const updatedAt=new Date().toISOString();sharedTombstones[scope]??={};for(const key of keys)sharedTombstones[scope][key]=updatedAt;persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,'端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
 }
 function recordSharedUpsertBatch(scope,keys){
-  sharedTombstones[scope]??={};for(const key of keys)delete sharedTombstones[scope][key];persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending','同期待ち','端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
+  sharedTombstones[scope]??={};for(const key of keys)delete sharedTombstones[scope][key];persistSharedLocalCopies();if(sharedStateEnabled()){setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,'端末内へ保存済み。Cloudflareへ同期します');clearTimeout(sharedSyncTimer);sharedSyncTimer=setTimeout(()=>syncSharedState(),250);}
 }
 function favoriteKey(track){return trackOverrideKey(track);}
 function isFavorite(track){return Boolean(favoriteKeys[favoriteKey(track)]);}
@@ -2506,8 +2547,8 @@ $('syncShared').addEventListener('click',()=>syncSharedState({announce:true}));
 window.addEventListener('online',()=>syncSharedState());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sharedStateEnabled())syncSharedState();});
 document.documentElement.dataset.displayMode=(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)?'standalone':'browser';
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js?deploy=20261229-v1.11.0',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
-if(sharedStateEnabled()){setSharedSyncStatus('pending','同期待ち','Cloudflare共有状態へ接続します');setTimeout(()=>syncSharedState(),80);setInterval(()=>{if(document.visibilityState==='visible')syncSharedState();},60000);}else setSharedSyncStatus('','端末内保存','ローカル版ではこの端末のブラウザ内へ保存します');
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js?deploy=20261229-v1.11.1',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
+if(sharedStateEnabled()){setSharedSyncStatus('pending',`${sharedCacheStatus()}・同期待ち`,'同期中も端末内の曲を検索できます。未取得曲は初回同期が必要です');sharedCacheReady=restoreSharedCache();setTimeout(()=>syncSharedState(),80);setInterval(()=>{if(document.visibilityState==='visible')syncSharedState();},60000);}else setSharedSyncStatus('','端末内保存','ローカル版ではこの端末のブラウザ内へ保存します');
 </script>
 </body>
 </html>

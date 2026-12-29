@@ -16,11 +16,12 @@ const later = '2026-09-09T00:00:00.000Z';
 function syncContext(extra = {}) {
   const saved = new Map();
   const ctx = context([...Object.keys(keys), 'SHARED_STATE_URL', 'sharedStateEnabled', 'sharedTimestamp',
-    'localSharedItems', 'persistSharedLocalCopies', 'applySharedServerItems', 'sharedRequest', 'syncSharedState'], {
+    'localSharedItems', 'persistSharedLocalCopies', 'applySharedServerItems', 'sharedRequest', 'validateSharedSnapshot', 'assertSharedContinuity', 'mergeSharedView', 'sharedCacheStatus', 'syncSharedState'], {
     location: { protocol: 'https:' }, localStorage: { setItem: (key, value) => saved.set(key, value) },
     favoriteKeys: {}, favoriteArtists: {}, trackOverrides: {}, userTracks: [], customCollections: {}, ocrCorrections: {},
     sharedTombstones: Object.fromEntries(scopes.map(scope => [scope, {}])),
-    sharedSyncRunning: false, sharedSyncAvailable: false,
+    sharedSyncRunning: false, sharedSyncAvailable: false, sharedCacheReady: Promise.resolve(), sharedCachedRemote: new Map(), sharedSyncTimer:0, clearTimeout(){},setTimeout(){},
+    rememberSharedCache:async map=>{return true;},
     userTrackSyncKey: value => value.syncKey,
     syncCustomCollectionCatalog() {}, rebuildTracks() {}, refreshImportCollectionOptions() {},
     refreshCollectionFilter() {}, refreshFilters() {}, updateCounters() {}, updateFavoriteControls() {}, render() {},
@@ -104,11 +105,12 @@ test('HTTP stays local and an already-running synchronization does not send requ
 });
 test('sync sends only newer local entries, chunks at 400, then re-fetches server state', async () => {
   const local = Object.fromEntries(Array.from({ length: 402 }, (_, i) => [`song${i}`, { savedAt: later }]));
-  const calls = [];
+  const calls = [], server = new Map([['song0',{ scope:'favorites',key:'song0',value:{savedAt:later},deleted:false,updatedAt:later }]]);
   const { ctx } = syncContext({ favoriteKeys: local });
   ctx.sharedRequest = async (options = {}) => {
     calls.push(plain(options));
-    return { items: [{ scope: 'favorites', key: 'song0', value: { savedAt: later }, updatedAt: later }] };
+    if(options.method==='POST'){for(const r of JSON.parse(options.body).operations)server.set(r.key,r);return {ok:true};}
+    return {version:1,items:[...server.values()]};
   };
   assert.equal(await ctx.syncSharedState(), true);
   assert.equal(calls.length, 4);
@@ -154,4 +156,35 @@ test('shared API fails closed without Access configuration or JWT', async () => 
   const missingToken = await ctx.worker.fetch(request, { ACCESS_TEAM_DOMAIN: 'team.cloudflareaccess.com', ACCESS_AUD: 'aud' });
   assert.equal(missingToken.status, 401);
   assert.equal((await missingToken.json()).code, 'AUTH_REQUIRED');
+});
+
+const snapshot=items=>({version:1,items});
+const item=(scope,key,value,updatedAt=time,deleted=false)=>({scope,key,value,updatedAt,deleted});
+test('offline local data and custom collection labels survive failed or malformed remote responses without POST',async()=>{
+ const localTrack={syncKey:'ocr|150|3A',title:'Recording Test',artist:'Synthetic Artist',bpm:150,camelot:'3A',collections:['user_foreign'],updatedAt:time};
+ const {ctx,saved}=syncContext({userTracks:[localTrack],customCollections:{user_foreign:{label:'Foreign',updatedAt:time}}});
+ const calls=[];ctx.sharedRequest=async options=>{calls.push(options);return {html:'sign-in page'};};
+ assert.equal(await ctx.syncSharedState(),false);assert.deepEqual(plain(ctx.userTracks),[localTrack]);assert.equal(ctx.customCollections.user_foreign.label,'Foreign');assert.equal(calls.length,1);assert.equal(saved.size,0);
+});
+test('never POST or clear a cached snapshot when a confirmed remote record is missing',async()=>{
+ const cached=item('userTracks','ocr',{title:'Recording Test',artist:'Artist',collections:['foreign'],bpm:150,camelot:'3A'}),group=item('customCollections','foreign',{label:'Foreign'});
+ const {ctx}=syncContext({userTracks:[{...cached.value,syncKey:'ocr',updatedAt:time}],customCollections:{foreign:{...group.value,updatedAt:time}},sharedCachedRemote:new Map([['userTracks\nocr',cached],['customCollections\nforeign',group]])});
+ let calls=0;ctx.sharedRequest=async()=>{calls++;return snapshot([cached]);};assert.equal(await ctx.syncSharedState(),false);assert.equal(calls,1);assert.equal(ctx.userTracks.length,1);assert.equal(ctx.customCollections.foreign.label,'Foreign');
+});
+test('no-cache initial device is read-only until remote available; reconnect adds remote groups with no POST',async()=>{
+ const {ctx}=syncContext();const calls=[];ctx.sharedRequest=async(options={})=>{calls.push(options);throw Error('offline');};assert.equal(await ctx.syncSharedState(),false);assert.equal(ctx.userTracks.length,0);
+ const remote=[item('userTracks','ocr',{title:'Recorded',artist:'Artist',collections:['foreign'],bpm:150,camelot:'3A'}),item('customCollections','foreign',{label:'Foreign'})];ctx.sharedRequest=async(options={})=>{calls.push(options);return snapshot(remote);};assert.equal(await ctx.syncSharedState(),true);assert.equal(calls.length,2);assert.equal(ctx.userTracks[0].title,'Recorded');assert.equal(ctx.customCollections.foreign.label,'Foreign');
+});
+test('newer remote conflict and tombstone win, pending local edit during GET is retained',async()=>{
+ const local=item('userTracks','older',{title:'Older',artist:'Artist',updatedAt:time});
+ const {ctx}=syncContext({userTracks:[{...local.value,syncKey:'older'}]});
+ const deletion=item('userTracks','older',null,later,true),calls=[];ctx.sharedRequest=async(options={})=>{calls.push(options);return snapshot([deletion]);};
+ ctx.rememberSharedCache=async()=>{ctx.userTracks.push({syncKey:'new',title:'New pending',artist:'Artist',updatedAt:later});return true;};
+ assert.equal(await ctx.syncSharedState(),true);assert.equal(calls.length,1);assert.equal(ctx.userTracks[0].title,'New pending');assert.equal(ctx.sharedTombstones.userTracks.older,later);assert.equal(ctx.userTracks.length,1);
+});
+test('unacknowledged POST cannot clear local rows, even when response is formally valid',async()=>{
+ const {ctx}=syncContext({userTracks:[{syncKey:'ocr',title:'Local',artist:'Artist',updatedAt:later}]});let posts=0;ctx.sharedRequest=async(options={})=>{if(options.method==='POST'){posts++;return {ok:true};}return snapshot([]);};assert.equal(await ctx.syncSharedState(),false);assert.equal(posts,1);assert.equal(ctx.userTracks[0].title,'Local');
+});
+test('invalid redirected or non-JSON success responses are rejected',async()=>{
+ const {ctx}=syncContext({fetch:async()=>({ok:true,redirected:true,json:async()=>({version:1,items:[]})})});await assert.rejects(()=>ctx.sharedRequest());ctx.fetch=async()=>({ok:true,json:async()=>{throw Error('HTML')}});await assert.rejects(()=>ctx.sharedRequest());
 });
