@@ -7,12 +7,14 @@ test('actual HTML script boot and UI handlers work against offline DOM/storage m
  for(const match of html.matchAll(/\bid="([A-Za-z][A-Za-z0-9_-]*)"/g))nodes.set(match[1],element(match[1]));
  const document={getElementById(id){assert.ok(nodes.has(id),'unknown element: '+id);return nodes.get(id);},body:element(),documentElement:element(),querySelectorAll(){return[];},querySelector(){return element();},addEventListener(){}};
  const navigator={},window={navigator,matchMedia:()=>({matches:false}),addEventListener(){}};
- const privateStore=new Map();
- const indexedDB={open(name,version){assert.equal(name,'driveDjFamePrivateV1');const req={};queueMicrotask(()=>{req.result={close(){},transaction(){const tx={};const operation=(action,key,value)=>{const r={};queueMicrotask(()=>{if(action==='get')r.result=privateStore.get(key);if(action==='put')privateStore.set(key,value);if(action==='delete')privateStore.delete(key);r.onsuccess?.();tx.oncomplete?.();});return r;};tx.objectStore=()=>({get:key=>operation('get',key),put:(value,key)=>operation('put',key,value),delete:key=>operation('delete',key)});return tx;}};req.onsuccess?.();});return req;}};
- const ctx=vm.createContext({document,window,navigator,indexedDB,location:{protocol:'file:'},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},console,setTimeout:()=>1,clearTimeout(){},setInterval(){},fetch(){throw Error('network forbidden in offline test');},URL,Date,TextDecoder,TextEncoder});
+ const privateStore=new Map(),sharedStore=new Map();let failLocalStorage=false;
+ const indexedDB={open(name,version){assert.ok(['driveDjFamePrivateV1','driveDjSharedCacheV1'].includes(name));const db=name==='driveDjFamePrivateV1'?privateStore:sharedStore,req={};queueMicrotask(()=>{req.result={close(){},transaction(){let pending=0,aborted=false;const tx={abort(){aborted=true;tx.onabort?.();}};const operation=(action,key,value)=>{pending++;const r={};queueMicrotask(()=>{if(aborted)return;if(action==='get')r.result=db.get(key);if(action==='put')db.set(key,value);if(action==='delete')db.delete(key);r.onsuccess?.();pending--;if(!pending&&!aborted)tx.oncomplete?.();});return r;};tx.objectStore=()=>({get:key=>operation('get',key),put:(value,key)=>operation('put',key,value),delete:key=>operation('delete',key)});return tx;}};req.onsuccess?.();});return req;}};
+ const ctx=vm.createContext({document,window,navigator,indexedDB,location:{protocol:'file:'},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>{if(failLocalStorage)throw Error("quota");data.set(k,v);}},console,setTimeout:()=>1,clearTimeout(){},setInterval(){},fetch(){throw Error('network forbidden in offline test');},URL,Date,TextDecoder,TextEncoder});
  vm.runInContext(read('drive-dj-spotify-mix.js'),ctx);vm.runInContext(read('drive-dj-tag-candidates.js'),ctx);
  for(const match of html.matchAll(/<script(?:\s[^>]*?)?>([\s\S]*?)<\/script>/g)){if(match[1].trim())vm.runInContext(match[1],ctx);}
  const el=id=>nodes.get(id),click=id=>el(id).handlers.click({target:el(id)});
+ assert.equal(vm.runInContext('state.collection',ctx),'all');
+ vm.runInContext("state.collection='billboard_fame_84plus';refreshFilters();render()",ctx);
  assert.match(el('facetCoverage').textContent,/412曲.*115曲/);
  vm.runInContext("setSearchScope('catalog');state.tagReviewOnly=true;render()",ctx);
  assert.match(el('resultSummary').textContent,/115曲/);
@@ -71,4 +73,15 @@ test('actual HTML script boot and UI handlers work against offline DOM/storage m
  await vm.runInContext('clearPrivateFameIndex()',ctx);assert.equal(privateStore.has('index'),false);assert.match(el('fameIndexStatus').textContent,/未読込/);
  privateStore.set('index',payload);await vm.runInContext('loadPrivateFameIndex()',ctx);assert.match(el('fameIndexStatus').textContent,/読込済み 1曲/);
  assert.ok(![...data.values()].some(v=>v.includes('drive-dj-fame-v1')));
+ // Simulate a previously synchronized recording group in the independent durable cache.
+ const updatedAt='2026-12-29T10:00:00.000Z',cached={version:1,items:[{scope:'userTracks',key:'recording-a',value:{title:'Cached Recording Alpha',artist:'Synthetic Artist',bpm:150,camelot:'3A',genre:'ロック',collections:['user_playlist_foreign'],userAdded:true,searchable:true,source:'Spotify画面録画OCR'},deleted:false,updatedAt},{scope:'customCollections',key:'user_playlist_foreign',value:{label:'洋楽・録画分類'},deleted:false,updatedAt}]};
+ // No localStorage capacity, yet cached rows should hydrate/render and remain accessible during failed sync.
+ ctx.location.protocol='https:';failLocalStorage=true;await vm.runInContext('rememberSharedCache(validateSharedSnapshot('+JSON.stringify(cached)+'))',ctx);
+ assert.equal(sharedStore.get('confirmed').items.length,2);
+ vm.runInContext("clearDiscoveryFilters();state.collection='all';setSearchScope('catalog');state.genres=[];state.moods=[];state.tagReviewOnly=false",ctx);
+ assert.equal(await vm.runInContext('restoreSharedCache()',ctx),true);assert.match(el('collection').innerHTML,/洋楽・録画分類/);assert.match(el('syncShared').textContent,/端末データ/);
+ el('collection').value='user_playlist_foreign';el('collection').handlers.change({target:el('collection')});assert.match(el('results').innerHTML,/Cached Recording Alpha/);
+ assert.equal(await vm.runInContext('syncSharedState()',ctx),false);assert.equal(el('collection').value,'user_playlist_foreign');assert.match(el('results').innerHTML,/Cached Recording Alpha/);assert.match(el('syncShared').textContent,/同期待ち/);
+ assert.equal(await vm.runInContext('rememberSharedCache(new Map())',ctx),false);assert.equal(sharedStore.get('confirmed').items.length,2,'older cache cannot replace confirmed data');
+ assert.ok(![...data.values()].some(v=>v.includes('drive-dj-fame-v1')));failLocalStorage=false;
 });
