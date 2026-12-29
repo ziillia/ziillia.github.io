@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Drive DJ">
   <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=1.10.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.11.0">
   <link rel="icon" href="pwa-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="pwa-icon-180.png">
-<title>Drive DJ Finder v1.10.0</title>
+<title>Drive DJ Finder v1.11.0</title>
   <style>
 
 :root{--ink:#10182c;--paper:#f3f1eb;--cyan:#19a8b5;--orange:#f47a36;--muted:#687287;--line:#d8d8d2}
@@ -102,7 +102,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 </head>
 <body>
 <main>
-  <header class="hero"><div class="hero-inner"><div><p class="eyebrow"><span class="live-dot"></span> DRIVE DJ LAB <span class="version-badge">v1.10.0 K-POP AUTO CLASSIFICATION</span></p><h1>次の1曲を、<br><em>気持ちよく。</em></h1><p class="lead">Spotify画面を主情報として読み取り、MusicBrainzは一意な曲名・artist補完だけに使います。</p></div><div class="hero-meter"><strong id="totalTracks">10,781</strong><span>UNIQUE TRACKS</span><small id="mixReadyLabel">1,569 / 1,848 MIX READY</small></div></div><div class="road-line"></div></header>
+  <header class="hero"><div class="hero-inner"><div><p class="eyebrow"><span class="live-dot"></span> DRIVE DJ LAB <span class="version-badge">v1.11.0 PRIVATE FAME INDEX</span></p><h1>次の1曲を、<br><em>気持ちよく。</em></h1><p class="lead">Spotify画面を主情報として読み取り、MusicBrainzは一意な曲名・artist補完だけに使います。</p></div><div class="hero-meter"><strong id="totalTracks">10,781</strong><span>UNIQUE TRACKS</span><small id="mixReadyLabel">1,569 / 1,848 MIX READY</small></div></div><div class="road-line"></div></header>
   <div class="shell">
     <nav id="djFocusBar" class="dj-focus-bar" aria-label="DJフォーカスバー">
       <div class="focus-now"><span>NOW PLAYING</span><b id="focusTrack">手動入力</b></div>
@@ -196,7 +196,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 <div id="results" class="track-list view-compact"></div>
       <nav id="pagination" class="pagination" aria-label="ページ移動"><button id="prevPage" type="button">← 前へ</button><span id="pageIndicator">1 / 1</span><button id="nextPage" type="button">次へ →</button></nav>
     </section>
-    <footer><p>DJ BPMは遅い曲を倍取りする場合があります。</p><div class="version-info" aria-label="バージョン情報"><strong>VERSION INFO · v1.10.0</strong><span>BUILD 2026-09-08 · K-POP auto classification</span><ul><li><b>v1.10.0</b> 添付分類リストのartist 110組とK-POP企画名義4組をクレジット単位の完全一致で自動分類。該当曲をK-POP絞り込みへ追加し、関連枠9名は除外。コンパクト一覧は横幅競合時にタグよりartist表示を優先。既存K-POP分類・OCR・保存同期は維持。</li><li><b>v1.9.9</b> コンパクト表示をSpotify風の約56〜60pxフラット一覧へ刷新。曲名・artist・KEY・BPM・ENERGY・元曲とのキー相性を常時表示し、genre・sceneタグを極小表示。お気に入り・Spotify・修正・有名度・出典などは行展開内へ移動。標準・グリッド表示、検索条件、OCR、保存同期は維持。</li><li><b>v1.9.8</b> 現在曲のCAMELOTをSpotify色の24ボタンへ変更。同じ番号のA/Bを横に組み、左列1–6・右列7–12で配置。現在曲検索・上部バー・候補再計算を同じ選択状態へ同期。候補KEY・OCR確認表・保存同期は維持。</li><li><b>v1.9.7</b> 結合片の元動画時刻・座標を記録し、繋ぎ目に触れる行だけ結合前の同一フレームへ戻してOCR。画像一致・BPM・色付きKEYを再検証し、復元できない行は空欄の要確認として保持。端末別切り取り座標・安全な辞書補完・軽量確認一覧・保存同期は維持。</li><li><b>v1.9.6</b> 確認済みは件数のみの初期表示、確認一覧は最大20曲ずつ。チェック操作で全行を再生成せず、重複判定・要点検判定を共有。非表示曲の選択と一括追加を維持。OCR・切り取り・確認基準の変更なし。</li><li><b>v1.9.5</b> iPhone選択肢の開始タグ欠落を修正。未選択・iPhone・iPadの3項目をHTML解析で検証。読み取り座標・保存・同期の変更なし。</li><li><b>v1.9.4</b> 動画選択 → 録画端末 → 読み取りの順に縦配置。画面録画は常時表示のネイティブファイル欄から選択。端末は動画選択前でも選択でき、動画変更時にも選択を維持。処理中だけ操作を固定。</li><li><b>v1.9.3</b> 録画した端末をiPhone / iPadから手動選択。縦横比による自動判定を停止。動画を選び直すたびに端末選択を必須とし、読み取り中は固定。iPhoneは従来座標、iPadはv1.9.2座標を使用。</li><li><b>v1.9.2</b> 実iPad録画で測定したKEY中心との相対位置を使い、曲名とartistを別々の狭い帯で取得。曲名の上端欠けとartistへの曲名混入を修正。iPhone用座標は維持。</li><li><b>v1.9.1</b> Cloudflare Accessのログイン転送をService Workerがキャッシュして無限リダイレクトする問題を修正。画面遷移は常にネットワークを使用し、リダイレクト・異常応答・外部応答を保存しません。</li><li><b>v1.9.0</b> 動画の縦横比からiPad系の幅広縦画面を自動判定。固定ヘッダーと下部プレイヤーを避けつつ、曲リスト領域を広げて1画面の情報量を活用。診断JSONへレイアウト・入力解像度・ROIを記録。</li><li><b>v1.8.7</b> Artist補正幅大・MusicBrainz一意補完を既定で確認済みへ変更。詳細設定で要警戒へ戻せます。PaddleOCRの1行文字を横位置順に復元し、語順入れ替わりを防止。</li><li><b>v1.8.6</b> 画面上部へ選択曲追加ボタンを固定。お気に入りartistを端末・共有状態へ保存し、artist候補・現在曲検索・検索結果で優先表示。</li><li><b>v1.8.5</b> 確認済み・要点検を上部へ分離し、全OCR行で画像をオンデマンド表示。確認済み画像は低画質化。重複OCR削減余地の診断指標を追加。</li><li><b>v1.8.4</b> 確認画像をボタン操作時だけ生成し、閉じると解放。入力編集だけでは確認済みに移動せず、明示ボタンで確定。詳細画像診断を通常OFF化。MusicBrainz完全一致・高信頼行だけ曲名2回目OCRを省略。</li><li><b>v1.8.3</b> OCR入力と同じ曲名・artist矩形を表示し、最適フレームを選択。</li><li><b>v1.8.2</b> iPhoneをカード表示へ変更。要確認を初期OFF化。</li><li><b>v1.8.1</b> 曲名完全一致かつartist一意の場合だけMusicBrainzで補完。</li><li><b>v1.8.0</b> Spotify画面を主情報へ変更し、baseTracks自動確定を停止。</li></ul></div><span id="datasetLabel">DRIVE DJ FINDER · v1.10.0 K-POP AUTO CLASSIFICATION · LOCAL</span></footer>
+    <footer><p>DJ BPMは遅い曲を倍取りする場合があります。</p><div class="version-info" aria-label="バージョン情報"><strong>VERSION INFO · v1.11.0</strong><span>BUILD 2026-12-29 · Private fame index</span><ul><li><b>v1.11.0</b> 全曲・画面録画追加曲に知名度データを適用。Hot100実績とRIAJ認定からの推定を区別し、未評価は0点とせず知名度順では評価済みの後に表示。知名度JSONは端末内のみに保存・再読込可能。従来のDJ適合順・推薦順、タグ絞り込み、BPM・KEY・OCR・共有同期を維持。複数ジャンル/雰囲気タグと推薦検索・タグ候補の確認機能も追加。</li><li><b>v1.10.0</b> 添付分類リストのartist 110組とK-POP企画名義4組をクレジット単位の完全一致で自動分類。該当曲をK-POP絞り込みへ追加し、関連枠9名は除外。コンパクト一覧は横幅競合時にタグよりartist表示を優先。既存K-POP分類・OCR・保存同期は維持。</li><li><b>v1.9.9</b> コンパクト表示をSpotify風の約56〜60pxフラット一覧へ刷新。曲名・artist・KEY・BPM・ENERGY・元曲とのキー相性を常時表示し、genre・sceneタグを極小表示。お気に入り・Spotify・修正・有名度・出典などは行展開内へ移動。標準・グリッド表示、検索条件、OCR、保存同期は維持。</li><li><b>v1.9.8</b> 現在曲のCAMELOTをSpotify色の24ボタンへ変更。同じ番号のA/Bを横に組み、左列1–6・右列7–12で配置。現在曲検索・上部バー・候補再計算を同じ選択状態へ同期。候補KEY・OCR確認表・保存同期は維持。</li><li><b>v1.9.7</b> 結合片の元動画時刻・座標を記録し、繋ぎ目に触れる行だけ結合前の同一フレームへ戻してOCR。画像一致・BPM・色付きKEYを再検証し、復元できない行は空欄の要確認として保持。端末別切り取り座標・安全な辞書補完・軽量確認一覧・保存同期は維持。</li><li><b>v1.9.6</b> 確認済みは件数のみの初期表示、確認一覧は最大20曲ずつ。チェック操作で全行を再生成せず、重複判定・要点検判定を共有。非表示曲の選択と一括追加を維持。OCR・切り取り・確認基準の変更なし。</li><li><b>v1.9.5</b> iPhone選択肢の開始タグ欠落を修正。未選択・iPhone・iPadの3項目をHTML解析で検証。読み取り座標・保存・同期の変更なし。</li><li><b>v1.9.4</b> 動画選択 → 録画端末 → 読み取りの順に縦配置。画面録画は常時表示のネイティブファイル欄から選択。端末は動画選択前でも選択でき、動画変更時にも選択を維持。処理中だけ操作を固定。</li><li><b>v1.9.3</b> 録画した端末をiPhone / iPadから手動選択。縦横比による自動判定を停止。動画を選び直すたびに端末選択を必須とし、読み取り中は固定。iPhoneは従来座標、iPadはv1.9.2座標を使用。</li><li><b>v1.9.2</b> 実iPad録画で測定したKEY中心との相対位置を使い、曲名とartistを別々の狭い帯で取得。曲名の上端欠けとartistへの曲名混入を修正。iPhone用座標は維持。</li><li><b>v1.9.1</b> Cloudflare Accessのログイン転送をService Workerがキャッシュして無限リダイレクトする問題を修正。画面遷移は常にネットワークを使用し、リダイレクト・異常応答・外部応答を保存しません。</li><li><b>v1.9.0</b> 動画の縦横比からiPad系の幅広縦画面を自動判定。固定ヘッダーと下部プレイヤーを避けつつ、曲リスト領域を広げて1画面の情報量を活用。診断JSONへレイアウト・入力解像度・ROIを記録。</li><li><b>v1.8.7</b> Artist補正幅大・MusicBrainz一意補完を既定で確認済みへ変更。詳細設定で要警戒へ戻せます。PaddleOCRの1行文字を横位置順に復元し、語順入れ替わりを防止。</li><li><b>v1.8.6</b> 画面上部へ選択曲追加ボタンを固定。お気に入りartistを端末・共有状態へ保存し、artist候補・現在曲検索・検索結果で優先表示。</li><li><b>v1.8.5</b> 確認済み・要点検を上部へ分離し、全OCR行で画像をオンデマンド表示。確認済み画像は低画質化。重複OCR削減余地の診断指標を追加。</li><li><b>v1.8.4</b> 確認画像をボタン操作時だけ生成し、閉じると解放。入力編集だけでは確認済みに移動せず、明示ボタンで確定。詳細画像診断を通常OFF化。MusicBrainz完全一致・高信頼行だけ曲名2回目OCRを省略。</li><li><b>v1.8.3</b> OCR入力と同じ曲名・artist矩形を表示し、最適フレームを選択。</li><li><b>v1.8.2</b> iPhoneをカード表示へ変更。要確認を初期OFF化。</li><li><b>v1.8.1</b> 曲名完全一致かつartist一意の場合だけMusicBrainzで補完。</li><li><b>v1.8.0</b> Spotify画面を主情報へ変更し、baseTracks自動確定を停止。</li></ul></div><span id="datasetLabel">DRIVE DJ FINDER · v1.11.0 PRIVATE FAME INDEX · LOCAL</span></footer>
   </div>
   <button id="commitImportFloating" class="floating-commit" type="button" disabled hidden>選択曲を追加</button>
 </main>
@@ -218,7 +218,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
   </section>
 </div>
 <div id="tagOverlay" class="edit-overlay" hidden><section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="tagTitle"><button id="closeTags" class="edit-close" type="button" aria-label="閉じる">×</button><h2 id="tagTitle">タグ編集</h2><p id="tagArtist"></p><div class="tag-fields"><label>ジャンル（／区切り）<input id="editGenres" maxlength="200"></label><label>雰囲気・用途（／区切り）<input id="editMoods" maxlength="200"></label><label>確認根拠（任意）<input id="editTagEvidence" maxlength="200"></label><small id="tagSuggestion"></small><button id="useTagSuggestion" type="button">候補を入力（未保存）</button><small>この端末に保存。空欄は未分類・未設定。BPM・KEYは変更しません。</small></div><div class="edit-actions"><button id="saveTags" type="button">タグ確定</button><button id="resetTags" type="button">元に戻す</button></div></section></div><div id="bulkTagOverlay" class="edit-overlay" hidden><section class="edit-dialog" role="dialog" aria-modal="true" aria-labelledby="bulkTagTitle"><button id="closeBulkTags" class="edit-close" type="button" aria-label="閉じる">×</button><h2 id="bulkTagTitle">全曲のタグ候補レビュー</h2><div class="tag-fields"><p>曲単位根拠を優先。名義・コレクションの候補は曲ごとに未確認です。確定するまで検索・推薦に使われません。</p><small id="bulkTagCount"></small><label>根拠の種類<select id="bulkTagKind"><option value="track">曲・同録音の根拠のみ</option><option value="artist">名義の傾向（要確認）</option><option value="collection">既存コレクション・混合（要確認）</option></select></label><label>グループ<select id="bulkTagGroup"></select></label><small id="bulkTagEvidence"></small><div><button id="selectBulkTags" type="button">グループ全件選択</button> <button id="clearBulkTags" type="button">選択解除</button></div><div id="bulkTagRows" style="max-height:32vh;overflow:auto"></div><button id="previewBulkTags" type="button">選択した候補をプレビュー</button><p id="bulkTagStatus" role="status"></p><div id="bulkTagPreview" style="max-height:22vh;overflow:auto"></div><label><input id="confirmBulkTags" type="checkbox"> 表示したタグを確認し、選択曲に追加する</label><button id="commitBulkTags" type="button" disabled>選択したタグを確定（端末のみ）</button><button id="exportPreBulkTags" type="button">直前のタグバックアップを保存</button></div></section></div><div id="toast" class="toast" role="status"></div>
-<script src="musicbrainz-ocr-dictionary.js?v=1.10.0"></script>
+<script src="musicbrainz-ocr-dictionary.js?v=1.11.0"></script>
 <script src="drive-dj-spotify-mix.js?v=20261223"></script>
 <script src="drive-dj-tag-candidates.js?v=20261226"></script>
 <script>
@@ -233,8 +233,8 @@ const SHARED_TOMBSTONES_STORAGE_KEY='driveDjSharedTombstonesV1';
 const CUSTOM_COLLECTIONS_STORAGE_KEY='driveDjCustomCollectionsV1';
 const OCR_CORRECTIONS_STORAGE_KEY='driveDjOcrCorrectionsV1';
 const SHARED_STATE_URL='./api/shared-state';
-const APP_VERSION='1.10.0-kpop-auto-classification';
-const APP_BUILD_DATE='2026-09-08';
+const APP_VERSION='1.11.0-private-fame-index';
+const APP_BUILD_DATE='2026-12-29';
 let musicBrainzOcrDictionary=Array.isArray(window.MUSICBRAINZ_OCR_DICTIONARY)?window.MUSICBRAINZ_OCR_DICTIONARY:[];
 let musicBrainzOcrIndex=null;
 let musicBrainzMultiCreditDictionary=Array.isArray(window.MUSICBRAINZ_MULTI_CREDIT_DICTIONARY)?window.MUSICBRAINZ_MULTI_CREDIT_DICTIONARY:[];
@@ -2506,7 +2506,7 @@ $('syncShared').addEventListener('click',()=>syncSharedState({announce:true}));
 window.addEventListener('online',()=>syncSharedState());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&sharedStateEnabled())syncSharedState();});
 document.documentElement.dataset.displayMode=(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone)?'standalone':'browser';
-if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js?deploy=20260828d',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./service-worker.js?deploy=20261229-v1.11.0',{updateViaCache:'none'}).then(registration=>registration.update()).catch(()=>{});
 if(sharedStateEnabled()){setSharedSyncStatus('pending','同期待ち','Cloudflare共有状態へ接続します');setTimeout(()=>syncSharedState(),80);setInterval(()=>{if(document.visibilityState==='visible')syncSharedState();},60000);}else setSharedSyncStatus('','端末内保存','ローカル版ではこの端末のブラウザ内へ保存します');
 </script>
 </body>

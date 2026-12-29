@@ -1,15 +1,17 @@
 # Drive DJ Finder
 
-現行アプリは **v1.10.0**（`APP_VERSION: 1.10.0-kpop-auto-classification`、BUILD 2026-09-08）です。
+現行アプリは **v1.11.0**（`APP_VERSION: 1.11.0-private-fame-index`、BUILD 2026-12-29）です。
 Spotifyの縦画面録画から曲名・アーティスト・BPM・Keyを読み取り、MusicBrainz辞書で補完し、DJ用の候補を探します。
 アプリは単一HTMLを中心とする構成です。rootのpackage.jsonは開発用テストの入口で、アプリのビルドやnpm依存パッケージは不要です。
+
+v1.11.0では、任意の知名度JSONを端末ごとに読み込み、Hot100実績・RIAJ推定・未評価を区別して全曲の知名度順検索に使えます。データの共有同期・通常バックアップへの追加は行いません。詳細は [DRIVE-DJ-RECOMMENDATION.md](DRIVE-DJ-RECOMMENDATION.md) を参照してください。
 
 ## 主要ファイル
 
 | ファイル | 役割 |
 | --- | --- |
 | `drive-dj-finder.html` | UI、内蔵曲データ、分類、OCR、端末内保存、共有同期 |
-| `index.html` | v1.10.0のアプリURLへの転送 |
+| `index.html` | v1.11.0のアプリURLへの転送 |
 | `_worker.js` | Cloudflare AccessのJWT検証、D1共有状態API |
 | `musicbrainz-ocr-dictionary.js` | OCR補完辞書 |
 | `musicbrainz-multi-credit-dictionary.js` | 複数アーティスト名義の補完辞書 |
@@ -21,7 +23,7 @@ Spotifyの縦画面録画から曲名・アーティスト・BPM・Keyを読み�
 
 ## 起動
 
-本番は既存のCloudflare Pages配信先の`/drive-dj-finder?v=1.10.0`をSafari等で開き、Cloudflare Accessで認証します。
+本番は既存のCloudflare Pages配信先の`/drive-dj-finder?v=1.11.0`をSafari等で開き、Cloudflare Accessで認証します。
 配信先のドメインと許可ユーザー設定は既存の運用設定を使用してください。このリポジトリだけから本番ドメインは確定できません。
 
 ローカルのUI確認には、Python 3がある環境でリポジトリrootから次を実行します。
@@ -108,12 +110,12 @@ npmテスト用package.jsonの追加に伴うアプリのビルド工程追加�
 
 1. 作業ブランチで全テストを実行し、差分をレビューしてPRをmainへマージします。
 2. 既存Pagesプロジェクトのデプロイが対象mainコミットを使用していることを確認します。自動連携の有無・出力ディレクトリは既存設定で確認してください。
-3. 許可ユーザーで`/drive-dj-finder?v=1.10.0`を開き、版表示、Access認証、共有同期、iPhone/iPadでのOCR・切り取りを確認します。
+3. 許可ユーザーで`/drive-dj-finder?v=1.11.0`を開き、版表示、Access認証、共有同期、iPhone/iPadでのOCR・切り取りを確認します。
 4. タグはPRマージ後、mainに含まれる正しいリリースコミットを確認して作成します。このPRではタグを作りません。
 
 タグ付け時は`git fetch origin --tags`後に、PRのマージ結果のSHA（squash/rebaseの場合はmain側のSHA）を取得し、`git merge-base --is-ancestor <SHA> origin/main`でmainに含まれることを確認します。
-`git show <SHA>:drive-dj-finder.html`等で版番号を確認し、`git tag -l v1.10.0`と`git ls-remote --tags origin refs/tags/v1.10.0`で既存タグがないことも確認します。
-確認したSHAに対して`git tag -a v1.10.0 <SHA> -m "Drive DJ Finder v1.10.0"`、`git push origin refs/tags/v1.10.0`を実行します。既存タグの上書きはしません。
+`git show <SHA>:drive-dj-finder.html`等で版番号を確認し、`git tag -l v1.11.0`と`git ls-remote --tags origin refs/tags/v1.11.0`で既存タグがないことも確認します。
+確認したSHAに対して`git tag -a v1.11.0 <SHA> -m "Drive DJ Finder v1.11.0"`、`git push origin refs/tags/v1.11.0`を実行します。既存タグの上書きはしません。
 
 ## Legacy資料
 

@@ -3,20 +3,25 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const { read, html, context, plain } = require('./source.cjs');
 
-test('v1.10.0 is consistent across APP_VERSION, titles, entry URLs, manifest and Service Worker', () => {
+test('v1.11.0 is consistent across APP_VERSION, titles, entry URLs, manifest and Service Worker', () => {
   const ctx = context(['APP_VERSION', 'APP_BUILD_DATE']);
-  assert.equal(vm.runInContext('APP_VERSION', ctx), '1.10.0-kpop-auto-classification');
-  assert.equal(vm.runInContext('APP_BUILD_DATE', ctx), '2026-09-08');
+  assert.equal(vm.runInContext('APP_VERSION', ctx), '1.11.0-private-fame-index');
+  assert.equal(vm.runInContext('APP_BUILD_DATE', ctx), '2026-12-29');
   for (const text of [html, read('index.html')]) {
-    assert.match(text, /<title>Drive DJ Finder v1\.10\.0<\/title>/);
-    assert.match(text, /manifest\.webmanifest\?v=1\.10\.0["']/);
+    assert.match(text, /<title>Drive DJ Finder v1\.11\.0<\/title>/);
+    assert.match(text, /manifest\.webmanifest\?v=1\.11\.0["']/);
   }
-  assert.match(read('index.html'), /location\.replace\('\.\/drive-dj-finder\?v=1\.10\.0'\)/);
+  assert.match(read('index.html'), /location\.replace\('\.\/drive-dj-finder\?v=1\.11\.0'\)/);
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(manifest.start_url, './drive-dj-finder?v=1.10.0');
-  assert.match(manifest.description, /v1\.10\.0$/);
-  assert.match(read('service-worker.js'), /const CACHE_NAME='drive-dj-finder-v1\.10\.0-access-safe';/);
-  assert.equal(JSON.parse(read('package.json')).version, '1.10.0');
+  assert.equal(manifest.start_url, './drive-dj-finder?v=1.11.0');
+  assert.match(manifest.description, /v1\.11\.0$/);
+  assert.match(read('service-worker.js'), /const CACHE_NAME='drive-dj-finder-v1\.11\.0-access-safe';/);
+  assert.equal(JSON.parse(read('package.json')).version, '1.11.0');
+  assert.match(html, /v1\.11\.0 PRIVATE FAME INDEX/);
+  assert.match(html, /BUILD 2026-12-29 · Private fame index/);
+  assert.match(html, /<li><b>v1\.11\.0<\/b>/);
+  assert.match(html, /<li><b>v1\.10\.0<\/b>/);
+  assert.match(html, /service-worker\.js\?deploy=20261229-v1\.11\.0/);
 });
 
 const classification = () => context(['normalText', 'splitArtistCredits', 'kpopArtistKey',
