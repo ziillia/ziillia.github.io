@@ -1,13 +1,15 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm');
 const {read,html}=require('./source.cjs');
-test('actual HTML script boot and UI handlers work against offline DOM/storage mocks',()=>{
+test('actual HTML script boot and UI handlers work against offline DOM/storage mocks',async()=>{
  const nodes=new Map(),data=new Map();
  const element=(id='')=>({id,value:'',textContent:'',innerHTML:'',get options(){return [...this.innerHTML.matchAll(/<option(?: value="([^"]*)")?[^>]*>([^<]*)<\/option>/g)].map(m=>({value:m[1]||m[2]}));},children:[],dataset:{},style:{setProperty(){}},classList:{toggle(){},add(){},remove(){}},hidden:false,disabled:false,checked:false,handlers:{},addEventListener(e,fn){this.handlers[e]=fn;},setAttribute(){},removeAttribute(k){delete this[k];},focus(){},scrollIntoView(){},querySelectorAll(){return[];},querySelector(){return null;},closest(){return this;}});
  // Only real ids are accepted; this catches stale DOM references at startup.
  for(const match of html.matchAll(/\bid="([A-Za-z][A-Za-z0-9_-]*)"/g))nodes.set(match[1],element(match[1]));
  const document={getElementById(id){assert.ok(nodes.has(id),'unknown element: '+id);return nodes.get(id);},body:element(),documentElement:element(),querySelectorAll(){return[];},querySelector(){return element();},addEventListener(){}};
  const navigator={},window={navigator,matchMedia:()=>({matches:false}),addEventListener(){}};
- const ctx=vm.createContext({document,window,navigator,location:{protocol:'file:'},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},console,setTimeout:()=>1,clearTimeout(){},setInterval(){},fetch(){throw Error('network forbidden in offline test');},URL,Date,TextDecoder,TextEncoder});
+ const privateStore=new Map();
+ const indexedDB={open(name,version){assert.equal(name,'driveDjFamePrivateV1');const req={};queueMicrotask(()=>{req.result={close(){},transaction(){const tx={};const operation=(action,key,value)=>{const r={};queueMicrotask(()=>{if(action==='get')r.result=privateStore.get(key);if(action==='put')privateStore.set(key,value);if(action==='delete')privateStore.delete(key);r.onsuccess?.();tx.oncomplete?.();});return r;};tx.objectStore=()=>({get:key=>operation('get',key),put:(value,key)=>operation('put',key,value),delete:key=>operation('delete',key)});return tx;}};req.onsuccess?.();});return req;}};
+ const ctx=vm.createContext({document,window,navigator,indexedDB,location:{protocol:'file:'},localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v)},console,setTimeout:()=>1,clearTimeout(){},setInterval(){},fetch(){throw Error('network forbidden in offline test');},URL,Date,TextDecoder,TextEncoder});
  vm.runInContext(read('drive-dj-spotify-mix.js'),ctx);vm.runInContext(read('drive-dj-tag-candidates.js'),ctx);
  for(const match of html.matchAll(/<script(?:\s[^>]*?)?>([\s\S]*?)<\/script>/g)){if(match[1].trim())vm.runInContext(match[1],ctx);}
  const el=id=>nodes.get(id),click=id=>el(id).handlers.click({target:el(id)});
@@ -57,4 +59,16 @@ test('actual HTML script boot and UI handlers work against offline DOM/storage m
  el('chartRows').querySelectorAll=()=>[{dataset:{chartIndex:'0'}}];click('commitChart');
  assert.match(el('chartStatus').textContent,/1曲を最近の曲/);assert.equal(el('collection').value,'recent_chart');
  assert.equal(vm.runInContext("userTracks.find(t=>t.title==='Synthetic test').bpm",ctx),null);
+ // Test the actual file-input, private DB, and render handlers. A newly added user track can be rated without altering its fields.
+ await new Promise(resolve=>setImmediate(resolve));
+ const payload={schema:'drive-dj-fame-v1',hot100Through:'2026-07-29',streamThrough:'2026-11',downloadCoverage:'partial',minSample:30,calibrationCutoff:'2026-07',rows:[['Synthetic test','Mock artist',91,'stream',null,null,null,200000000,101]]};
+ el('importFameIndex').files=[{size:500,text:async()=>JSON.stringify(payload)}];await el('importFameIndex').handlers.change({target:el('importFameIndex')});
+ assert.match(el('fameIndexStatus').textContent,/読込済み 1曲/);assert.equal(privateStore.get('index').rows.length,1);
+ vm.runInContext("state.collection='recent_chart';setSearchScope('catalog');state.resultSort='fame_desc';render()",ctx);
+ assert.match(el('results').innerHTML,/91 推定/);assert.equal(vm.runInContext("trackPopularity(userTracks.find(t=>t.title==='Synthetic test')).score",ctx),91);
+ assert.equal(vm.runInContext("trackPopularity(tracks.find(t=>t.title!=='Synthetic test'))",ctx),null);
+ el('importFameIndex').files=[{size:20,text:async()=>'{"schema":"invalid"}'}];await el('importFameIndex').handlers.change({target:el('importFameIndex')});assert.equal(privateStore.get('index').rows.length,1);
+ await vm.runInContext('clearPrivateFameIndex()',ctx);assert.equal(privateStore.has('index'),false);assert.match(el('fameIndexStatus').textContent,/未読込/);
+ privateStore.set('index',payload);await vm.runInContext('loadPrivateFameIndex()',ctx);assert.match(el('fameIndexStatus').textContent,/読込済み 1曲/);
+ assert.ok(![...data.values()].some(v=>v.includes('drive-dj-fame-v1')));
 });
